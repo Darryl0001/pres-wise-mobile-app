@@ -39,7 +39,7 @@ From the Flutter project's root, start the app with the API address:
 flutter run -d chrome --dart-define=SECOND_LOOK_API_URL=http://127.0.0.1:8000
 ```
 
-For an Android emulator use a debug build with `http://10.0.2.2:8000` as the API address. Without `SECOND_LOOK_API_URL`, Flutter runs its bundled offline demo. With the URL set, Flutter displays a retry option if the API is unavailable.
+For an Android emulator use a debug build with `http://10.0.2.2:8000` as the API address. Without `SECOND_LOOK_API_URL`, Flutter runs its bundled offline demo. With the URL set, Flutter keeps the current evaluation, screenshot, or draft available if a request is interrupted.
 
 ## Enable Groq
 
@@ -61,7 +61,9 @@ flutter run -d windows --dart-define=SECOND_LOOK_API_URL=http://127.0.0.1:8000
 
 - `POST /v1/extractions` accepts one `image_base64` string or `images_base64` with up to three PNG, JPEG, or WebP screenshots of the same listing, each up to 3 MB. The default vision model is `qwen/qwen3.8-27b`. A batch is read in one request. The API combines matching values and returns conflicting values with their screenshot numbers for the buyer to review. Inferred shorthand such as `PHP22` still requires confirmation. Use a model that supports the batch size when overriding `GROQ_VISION_MODEL`.
 - Flutter keeps up to 32 successful extraction results in memory for the current app session. Uploading the same file can reuse those details without sending it again. FastAPI reuses its Groq HTTP connections and logs elapsed time, the timeout type, and any provider timing figures Groq returns.
+- On an extraction timeout or invalid provider reply, FastAPI makes one shorter attempt using the first screenshot. A partial result asks the buyer to check the remaining screenshots. If reading still cannot complete, Flutter keeps the screenshots available for manual entry.
 - `POST /v1/chat` uses `openai/gpt-oss-20b` to answer with the current listing, its computed evaluation, and the recent conversation. The backend can retry a Groq `tool_use_failed` response once at a lower temperature. The buyer can review, edit, and remove suggested updates before applying them. Use `GROQ_CHAT_MODEL` to override the model.
+- If Groq fails, the chat endpoint replies from the computed range and buyer checks. If FastAPI cannot be reached, Flutter answers from the open evaluation. Provider error details stay in backend logs.
 - Keep the server on localhost during development. The Groq key belongs in the backend environment. The backend forwards the selected screenshot or the chat and listing context to Groq when the buyer uses those actions. Sample comparison and manual entry remain usable when Groq is unavailable.
 
 [Groq vision documentation](https://console.groq.com/docs/vision) · [Structured Outputs](https://console.groq.com/docs/structured-outputs) · [Free-tier limits](https://console.groq.com/docs/rate-limits)

@@ -27,6 +27,9 @@ VISION_MODEL = "qwen/qwen3.8-27b"
 CHAT_MODEL = "openai/gpt-oss-20b"
 GROQ_RESPONSE_TIMEOUT = 25
 GROQ_CHAT_RETRY_TIMEOUT = 5
+CHAT_TIMEOUT = 12
+VISION_TIMEOUT = 10
+VISION_RETRY_TIMEOUT = 6
 AI_UNAVAILABLE = "AI is temporarily unavailable. Try again."
 MAX_IMAGE_BYTES = 3 * 1024 * 1024
 MAX_SCREENSHOTS = 3
@@ -590,10 +593,39 @@ def chat_price_evidence(evaluation: EvaluationResult) -> str | None:
     if evaluation.source == "sample_data":
         summary += " The matching listings are demo samples."
     elif evaluation.source == "supplemented_data":
-        summary += " The comparison includes generated prices because collected matches were limited. Explain that this is an illustrative estimate."
+        summary += " The range is illustrative because it includes generated prices."
     else:
         summary += " This comparison uses collected asking prices."
     return summary
+
+
+def fallback_chat(request: ChatRequest, evaluation: EvaluationResult, price_evidence: str | None) -> ChatReply:
+    updates = chat_updates(request.message, [])
+    if updates:
+        return ChatReply(reply="I can add that detail. Review the update before applying it.", updates=updates)
+    question = request.message.casefold().replace("’", "'")
+    checks = evaluation.seller_questions[:3]
+    verdict = evaluation.verdict
+    if verdict.kind in ("activation_locked", "verify_before_buying"):
+        answer = "\n".join(filter(None, [f"**{verdict.headline}**", verdict.summary, verdict.next_step]))
+    elif re.search(r"\b(?:seller|check|test|verify|tanungin|suriin)\b", question) and checks:
+        answer = "**What to check with the seller**\n" + "\n".join(f"- {check}" for check in checks)
+    elif price_evidence:
+        if TENTATIVE_MESSAGE.search(question) and re.search(r"\b(?:if|suppose|kung|baka)\b", question):
+            answer = "**For the current listing**\n" + price_evidence
+            answer += "\nYou can edit the listing details to see how the change affects the comparison."
+        else:
+            answer = f"**{verdict.headline}**\n{price_evidence}"
+        if verdict.next_step:
+            answer += f"\n\n**Before you buy**\n- {verdict.next_step}"
+    else:
+        answer = evaluation.reason or (
+            f"There are {evaluation.matched_count} matching listings. "
+            f"A price range needs at least {evaluation.minimum_matches}."
+        )
+        if checks:
+            answer += "\n\n**Before you buy**\n" + "\n".join(f"- {check}" for check in checks)
+    return ChatReply(reply=answer[:CHAT_TEXT_LIMIT], updates=[])
 
 
 def assistant_router(
@@ -604,33 +636,7 @@ def assistant_router(
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
 
-    @router.post("/extractions", response_model=Extraction)
-    def extract(request: ImageRequest) -> Extraction:
-        images = request.images_base64 or [request.image_base64]
-        if len(images) > 1:
-            content = []
-            for index, encoded in enumerate(images, 1):
-                try:
-                    url = image_url(encoded)
-                except HTTPException as error:
-                    raise HTTPException(error.status_code, f"Screenshot {index}. {error.detail}") from None
-                content.extend([
-                    {"type": "text", "text": f"Screenshot {index}"},
-                    {"type": "image_url", "image_url": {"url": url}},
-                ])
-            batch = groq.complete(
-                groq.vision_model,
-                [{"role": "system", "content": BATCH_VISION_PROMPT}, {"role": "user", "content": content}],
-                RawBatchExtraction, vision=True, max_tokens=2300,
-            )
-            extraction = merge_screenshot_readings(batch, len(images))
-            if interpreter:
-                interpreter.remember(extraction.fields, [
-                    row for image in batch.screenshots if image.status == "listing" for row in image.readings
-                ])
-                extraction.readings = interpreter.interpret(extraction.fields, generate=False)
-            return extraction
-        url = image_url(images[0])
+    def extract_one(url: str, timeout: float) -> Extraction:
         raw = groq.complete(
             groq.vision_model,
             [{"role": "system", "content": VISION_PROMPT}, {"role": "user", "content": [
@@ -638,7 +644,7 @@ def assistant_router(
                 {"type": "image_url", "image_url": {"url": url}},
             ]}],
             RawExtraction,
-            vision=True,
+            vision=True, timeout=timeout,
         )
         if raw.status != "listing":
             raise HTTPException(422, "No readable listing was found. Try another screenshot or enter details manually.")
@@ -661,6 +667,49 @@ def assistant_router(
             readings=interpreter.interpret(fields, generate=False) if interpreter else [],
         )
 
+    @router.post("/extractions", response_model=Extraction)
+    def extract(request: ImageRequest) -> Extraction:
+        images = request.images_base64 or [request.image_base64]
+        urls = []
+        for index, encoded in enumerate(images, 1):
+            try:
+                urls.append(image_url(encoded))
+            except HTTPException as error:
+                prefix = f"Screenshot {index}. " if len(images) > 1 else ""
+                raise HTTPException(error.status_code, f"{prefix}{error.detail}") from None
+        try:
+            if len(urls) == 1:
+                return extract_one(urls[0], VISION_TIMEOUT)
+            content = []
+            for index, url in enumerate(urls, 1):
+                content.extend([
+                    {"type": "text", "text": f"Screenshot {index}"},
+                    {"type": "image_url", "image_url": {"url": url}},
+                ])
+            batch = groq.complete(
+                groq.vision_model,
+                [{"role": "system", "content": BATCH_VISION_PROMPT}, {"role": "user", "content": content}],
+                RawBatchExtraction, vision=True, timeout=VISION_TIMEOUT, max_tokens=2300,
+            )
+            extraction = merge_screenshot_readings(batch, len(urls))
+        except HTTPException as error:
+            if error.status_code not in (502, 504):
+                raise
+            logger.warning(
+                "Screenshot extraction retrying with one screenshot status=%d error=%r",
+                error.status_code, error.detail,
+            )
+            extraction = extract_one(urls[0], VISION_RETRY_TIMEOUT)
+            if len(urls) > 1:
+                extraction.notes.insert(0, "Details are from the first screenshot. Check the other screenshots for anything missing.")
+            return extraction
+        if interpreter:
+            interpreter.remember(extraction.fields, [
+                row for image in batch.screenshots if image.status == "listing" for row in image.readings
+            ])
+            extraction.readings = interpreter.interpret(extraction.fields, generate=False)
+        return extraction
+
     @router.post("/chat", response_model=ChatReply)
     def chat(request: ChatRequest) -> ChatReply:
         evaluation = evaluate(
@@ -668,9 +717,10 @@ def assistant_router(
             estimate_defects=estimate_defects, estimate_accessories=estimate_accessories,
             interpret_listing=(lambda fields: interpreter.interpret(fields, generate=False)) if interpreter else None,
         )
+        price_evidence = chat_price_evidence(evaluation)
         facts = {
             "listing": request.listing.model_dump(exclude_none=True),
-            "price_evidence": chat_price_evidence(evaluation),
+            "price_evidence": price_evidence,
             "comparison": evaluation.model_dump(
                 mode="json",
                 include={
@@ -686,14 +736,18 @@ def assistant_router(
             "conversation_history": [turn.model_dump() for turn in request.history],
             "latest_buyer_message": request.message,
         }
-        output = groq.complete(
-            groq.chat_model,
-            [
-                {"role": "system", "content": CHAT_PROMPT},
-                {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
-            ],
-            ChatReply,
-        )
+        try:
+            output = groq.complete(
+                groq.chat_model,
+                [
+                    {"role": "system", "content": CHAT_PROMPT},
+                    {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
+                ],
+                ChatReply, timeout=CHAT_TIMEOUT,
+            )
+        except HTTPException as error:
+            logger.warning("Using local chat reply status=%d error=%r", error.status_code, error.detail)
+            return fallback_chat(request, evaluation, price_evidence)
         return ChatReply(reply=output.reply, updates=chat_updates(request.message, output.updates))
 
     return router

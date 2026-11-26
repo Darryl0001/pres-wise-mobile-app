@@ -566,9 +566,11 @@ class AssistantApiTests(unittest.TestCase):
                 with self.assertLogs("uvicorn.error", level="WARNING") as logs:
                     response = self.extract()
                 self.assertEqual(response.status_code, 504)
-                message, api_log = logs.output
+                message, retry_log, repeated_failure, api_log = logs.output
                 self.assertIn(f"type={error.__name__}", message)
                 self.assertIn("elapsed_ms=", message)
+                self.assertIn("retrying with one screenshot", retry_log)
+                self.assertIn(f"type={error.__name__}", repeated_failure)
                 self.assertNotIn("unsanitized upstream error", message)
                 self.assertIn(response.json()["detail"], api_log)
 
@@ -577,10 +579,24 @@ class AssistantApiTests(unittest.TestCase):
         with self.assertLogs("uvicorn.error", level="WARNING") as logs:
             response = self.extract()
         self.assertEqual(response.status_code, 502)
-        provider_log, api_log = logs.output
+        provider_log, retry_log, repeated_failure, api_log = logs.output
         self.assertIn("Input should be a valid string", provider_log)
         self.assertNotIn("private listing content", provider_log)
+        self.assertIn("retrying with one screenshot", retry_log)
+        self.assertIn("Input should be a valid string", repeated_failure)
         self.assertIn(response.json()["detail"], api_log)
+
+    def test_batch_extraction_recovers_with_one_screenshot_after_provider_failure(self):
+        self.next_provider_response = httpx.Response(503, json={"error": {"code": "service_unavailable"}})
+        self.output = {"status": "listing", "fields": {"model": "iPhone 15", "storage": "512 GB"}}
+        with self.assertLogs("uvicorn.error", level="WARNING"):
+            response = self.client.post("/v1/extractions", json={"images_base64": [self.image] * 2})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["fields"], self.output["fields"])
+        self.assertIn("first screenshot", response.json()["notes"][0])
+        for index, expected_images in enumerate((2, 1)):
+            content = self.requests[index]["messages"][-1]["content"]
+            self.assertEqual(sum(item["type"] == "image_url" for item in content), expected_images)
 
     def test_chat_receives_current_evaluation_and_returns_only_supported_proposals(self):
         self.output = {
@@ -644,8 +660,19 @@ class AssistantApiTests(unittest.TestCase):
                 self.requests.clear()
                 with self.assertLogs("uvicorn.error", level="WARNING"):
                     response = self.chat("What should I check in person?")
-                self.assertEqual(response.status_code, 502)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("What to check with the seller", response.json()["reply"])
                 self.assertEqual(len(self.requests), expected_attempts)
+
+    def test_chat_timeout_returns_current_price_evidence_without_inventing_an_update(self):
+        self.provider_error = httpx.ReadTimeout
+        with self.assertLogs("uvicorn.error", level="WARNING") as logs:
+            response = self.chat("What if the battery health is 70%?")
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIn("For the current listing", response.json()["reply"])
+        self.assertIn("₱24,500", response.json()["reply"])
+        self.assertEqual(response.json()["updates"], [])
+        self.assertTrue(any("Using local chat reply status=504" in line for line in logs.output))
 
     def test_chat_context_keeps_the_buying_verdict_alongside_the_reference(self):
         self.output = {"reply": "Ask about reset and activation first.", "updates": []}

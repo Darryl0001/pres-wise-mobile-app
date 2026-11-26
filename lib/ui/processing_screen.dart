@@ -39,7 +39,7 @@ class _ProcessingScreen extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(24, 28, 24, 40),
                         child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 340),
+                          constraints: const BoxConstraints(maxWidth: 480),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [

@@ -9,8 +9,7 @@ import '../domain/evaluation.dart';
 import 'evaluation_api.dart';
 
 class AssistantRequestFailed implements Exception {
-  const AssistantRequestFailed(this.message, {this.canRetry = true});
-  final String message;
+  const AssistantRequestFailed({this.canRetry = true});
   final bool canRetry;
 }
 
@@ -48,16 +47,10 @@ class AssistantApi {
   Future<ListingExtraction> extractScreenshots(List<Uint8List> images) async {
     final screenshots = List<Uint8List>.of(images);
     if (screenshots.isEmpty || screenshots.length > maxListingScreenshots) {
-      throw const AssistantRequestFailed(
-        'Choose up to three screenshots.',
-        canRetry: false,
-      );
+      throw const AssistantRequestFailed(canRetry: false);
     }
     if (screenshots.any((image) => image.length > 3 * 1024 * 1024)) {
-      throw const AssistantRequestFailed(
-        'Each screenshot must be 3 MB or smaller.',
-        canRetry: false,
-      );
+      throw const AssistantRequestFailed(canRetry: false);
     }
     final key = sha256.convert([
       for (final screenshot in screenshots) ...sha256.convert(screenshot).bytes,
@@ -115,14 +108,13 @@ class AssistantApi {
 
   Future<ListingChatReply> chat(Session session, String message) async {
     if (message.runes.length > maxChatMessageLength) {
-      throw const AssistantRequestFailed(chatLengthError);
+      throw const AssistantRequestFailed(canRetry: false);
     }
     final listing = session.listing;
     final history = session.messages.reversed
         .where(
           (turn) =>
               turn.text.isNotEmpty &&
-              turn.sendError == null &&
               !identical(turn, session.replyingTo.value),
         )
         .take(6)
@@ -149,7 +141,9 @@ class AssistantApi {
         ],
       },
       (data) {
-        return ListingChatReply(data['reply'] as String, [
+        final reply = (data['reply'] as String).trim();
+        if (reply.isEmpty) throw const FormatException('Empty chat reply');
+        return ListingChatReply(reply, [
           for (final item
               in (data['updates'] as List).cast<Map<String, dynamic>>())
             if (_fields[item['field']] case final field?)
@@ -170,15 +164,6 @@ class AssistantApi {
     T Function(Map<String, dynamic>) decode,
   ) async {
     final extracting = route == 'extractions';
-    final multiple = body.containsKey('images_base64');
-    final extractionTimeout = multiple
-        ? 'Reading the screenshots took too long.'
-        : 'Reading the screenshot took too long.';
-    final invalidResponse = AssistantRequestFailed(
-      extracting
-          ? 'The screenshot reader returned an incomplete response.'
-          : 'The server did not return a usable AI response.',
-    );
     try {
       final base = Uri.parse(baseUrl);
       final url = base.replace(
@@ -189,60 +174,27 @@ class AssistantApi {
         url,
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(body),
-      ).timeout(const Duration(seconds: 30));
-      if (extracting) {
-        final failure = switch (response.statusCode) {
-          408 || 504 => AssistantRequestFailed(extractionTimeout),
-          413 => AssistantRequestFailed(
-            multiple
-                ? 'Try fewer or smaller screenshots.'
-                : 'Choose a screenshot up to 3 MB.',
-            canRetry: false,
-          ),
-          429 => const AssistantRequestFailed(
-            'Screenshot reading has reached its usage limit. Try again shortly.',
-          ),
-          >= 500 => const AssistantRequestFailed(
-            'Screenshot reading is temporarily unavailable.',
-          ),
-          _ => null,
-        };
-        if (failure != null) throw failure;
-      }
-      final data =
-          jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+      ).timeout(Duration(seconds: extracting ? 25 : 20));
       if (response.statusCode != 200) {
-        final detail = data['detail'];
         throw AssistantRequestFailed(
-          detail is String
-              ? detail
-              : extracting
-              ? 'This image could not be read.'
-              : 'AI could not use these details. Check them and try again.',
           canRetry:
               !extracting ||
-              !const {400, 415, 422}.contains(response.statusCode),
+              !const {400, 413, 415, 422}.contains(response.statusCode),
         );
       }
-      return decode(data);
+      return decode(
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
+      );
     } on TimeoutException {
-      throw AssistantRequestFailed(
-        extracting
-            ? extractionTimeout
-            : 'AI took too long to respond. Try again.',
-      );
+      throw const AssistantRequestFailed();
     } on http.ClientException {
-      throw AssistantRequestFailed(
-        extracting
-            ? 'Could not reach the server. Check your connection.'
-            : 'Could not reach the server. Try again.',
-      );
+      throw const AssistantRequestFailed();
     } on FormatException {
-      throw invalidResponse;
+      throw const AssistantRequestFailed();
     } on TypeError {
-      throw invalidResponse;
+      throw const AssistantRequestFailed();
     } on ArgumentError {
-      throw const AssistantRequestFailed('Check the server address.');
+      throw const AssistantRequestFailed();
     }
   }
 }

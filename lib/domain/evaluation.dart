@@ -893,7 +893,6 @@ class Message {
   String text;
   final bool buyer, proposal;
   final String reply;
-  String? sendError;
 }
 
 class Session {
@@ -946,19 +945,15 @@ class Session {
 
   bool startChat(Message message) {
     if (_replyingTo.value != null) return false;
-    messages.remove(message);
     messages.add(message);
-    message.sendError = null;
     _replyingTo.value = message;
     return true;
   }
 
-  void finishChat(ListingChatReply? reply, {String? error}) {
-    if (reply != null) {
-      _receive(reply);
-    } else {
-      _replyingTo.value?.sendError = error ?? 'Could not get a reply.';
-    }
+  void finishChat(ListingChatReply? reply) {
+    final message = _replyingTo.value;
+    if (message == null) return;
+    _receive(reply ?? _localReply(message.text, useCurrentListing: true));
     _replyingTo.value = null;
   }
 
@@ -1098,51 +1093,53 @@ class Session {
 
   void send(String input) {
     messages.add(Message(input, buyer: true));
+    _receive(_localReply(input));
+  }
+
+  ListingChatReply _localReply(String input, {bool useCurrentListing = false}) {
     final text = input.toLowerCase();
     final number = RegExp(r'\b(\d{1,3})\s*%').firstMatch(text);
-    if (text == sellerQuestion.toLowerCase()) {
-      messages.add(Message(evaluation.sellerCheck));
+    if (text == sellerQuestion.toLowerCase() ||
+        (useCurrentListing &&
+            RegExp(r'\b(?:seller|check|test|verify)\b').hasMatch(text) &&
+            number == null)) {
+      return ListingChatReply(evaluation.sellerCheck, []);
     } else if (text == fairOfferQuestion.toLowerCase() ||
         text == "what's a fair offer?") {
-      messages.add(Message(_fairOfferReply()));
+      return ListingChatReply(_fairOfferReply(), []);
     } else if (text == comparisonQuestion.toLowerCase()) {
-      messages.add(Message(_comparisonReply()));
+      return ListingChatReply(_comparisonReply(), []);
     } else if (text.contains('what if') ||
         text.contains('suppose') ||
         text.contains('hypothetical')) {
-      messages.add(
-        Message(
-          'A different battery percentage can change which listings are compared when enough report similar battery health. A hypothetical does not update your listing.',
-        ),
+      return ListingChatReply(
+        'A different battery percentage can change which listings are compared when enough report similar battery health. A hypothetical does not update your listing.',
+        [],
       );
-    } else if (text.contains('battery') &&
+    } else if (!useCurrentListing &&
+        text.contains('battery') &&
         number != null &&
         (text.contains('seller') ||
             text.contains('battery health is') ||
             text.contains('battery is'))) {
       final n = int.parse(number[1]!);
       if (n < 1 || n > 100) {
-        messages.add(
-          Message(
-            'Battery health must be a whole percentage from 1 to 100. Check the value with the seller.',
-          ),
+        return ListingChatReply(
+          'Battery health must be a whole percentage from 1 to 100. Check the value with the seller.',
+          [],
         );
-      } else {
-        _receive(ListingChatReply('', [ListingUpdate('Battery health', '$n')]));
       }
+      return ListingChatReply('', [ListingUpdate('Battery health', '$n')]);
     } else if (text.contains('battery')) {
-      messages.add(
-        Message(
-          'Battery health can change which listings support the result when enough report a similar percentage. Ask the seller for a Battery Health screenshot.',
-        ),
-      );
-    } else {
-      messages.add(
-        Message(
-          'I can explain the price comparison or help you check the battery health.',
-        ),
+      return ListingChatReply(
+        'Battery health can change which listings support the result when enough report a similar percentage. Ask the seller for a Battery Health screenshot.',
+        [],
       );
     }
+    return ListingChatReply(
+      useCurrentListing ? _comparisonReply() : 'I can explain the price comparison or help you check the battery health.',
+      [],
+    );
   }
 
   Listing? get pendingDraft {

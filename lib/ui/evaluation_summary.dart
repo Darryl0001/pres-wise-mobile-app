@@ -435,7 +435,12 @@ class _PriceBreakdown extends StatelessWidget {
                 ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 4),
-          Text(reason ?? note, style: Theme.of(context).textTheme.bodySmall),
+          Text(
+            reason?.contains('unavailable') == true
+                ? 'The price range excludes a repair deduction.'
+                : reason ?? note,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ],
         _DefectImpactNotes(evaluation: e),
         if (e.aiEstimateUnavailable)

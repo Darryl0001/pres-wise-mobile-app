@@ -108,6 +108,83 @@ Future<void> pickScreenshot(WidgetTester t, String label) async {
 }
 
 void main() {
+  testWidgets('wide layouts use the window and reflow on resize', (t) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(1280, 820);
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final preview = GlobalKey();
+    await t.pumpWidget(
+      RepaintBoundary(key: preview, child: const PriceCheckApp()),
+    );
+    await t.pumpAndSettle();
+    final heading = find.text('Got a second hand iPhone to check?');
+    final upload = find.widgetWithText(FilledButton, 'Upload screenshots');
+    expect(t.getTopRight(heading).dx, lessThan(t.getTopLeft(upload).dx));
+    expect(t.getSize(upload).width, greaterThan(500));
+    await t.runAsync(
+      () => Future.wait([
+        for (final key in ['home-wordmark', 'home-upload-mascot'])
+          precacheImage(
+            t.widget<Image>(find.byKey(ValueKey(key))).image,
+            t.element(find.byKey(ValueKey(key))),
+          ),
+      ]),
+    );
+    await t.pumpAndSettle();
+    await capture(t, preview, 'home-1280');
+
+    t.view.physicalSize = const Size(820, 900);
+    t.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await t.pumpAndSettle();
+    expect(upload.hitTestable(), findsOneWidget);
+    expect(find.text('Enter details manually').hitTestable(), findsOneWidget);
+    expect(t.takeException(), isNull);
+    t.platformDispatcher.clearTextScaleFactorTestValue();
+    t.view.physicalSize = const Size(1280, 820);
+    await t.pumpAndSettle();
+
+    await openFixture(t, Listing.demo());
+    final asking = find.text('Asking price');
+    final battery = find.text('Battery health');
+    expect(t.getTopRight(asking).dx, lessThan(t.getTopLeft(battery).dx));
+    await tapText(t, 'Asking price');
+    await t.enterText(find.byType(TextField), '22500');
+    await tapText(t, 'Save detail');
+    await t.pumpAndSettle();
+    await capture(t, preview, 'review-1280');
+
+    await tapText(t, 'Compare price');
+    final verdict = find.text('Fair Price');
+    final details = find.text('Listing details');
+    expect(t.getTopRight(verdict).dx, lessThan(t.getTopLeft(details).dx));
+    await expectDealMascot(t, 'assets/fair_price.png');
+    await capture(t, preview, 'evaluation-1280');
+    await tapText(t, '12 compared listings');
+    final median = find.text('Median asking price');
+    final listings = find.text('Sample listings');
+    expect(t.getTopRight(median).dx, lessThan(t.getTopLeft(listings).dx));
+    await tapText(t, 'How we matched');
+    await t.tap(find.byTooltip('Back'));
+    await t.pumpAndSettle();
+
+    await tapText(t, 'Ask about this listing');
+    final composer = find.byType(TextField);
+    expect(t.getSize(composer).width, greaterThan(700));
+    await t.enterText(composer, 'Does the battery affect the price?');
+    t.view.physicalSize = const Size(390, 820);
+    await t.pumpAndSettle();
+    expect(t.widget<TextField>(composer).controller!.text, contains('battery'));
+    await t.tap(find.byTooltip('Send message'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Back to evaluation'));
+    await t.pumpAndSettle();
+    expect(t.getTopLeft(details).dy, greaterThan(t.getBottomLeft(verdict).dy));
+    expect(find.text('₱22,500'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('collected and generated matches show their sources at 320', (
     t,
   ) async {
@@ -316,7 +393,7 @@ void main() {
       await tapText(t, 'Compare price');
       await tapText(t, 'Price breakdown');
       await t.scrollUntilVisible(
-        find.text(unavailable),
+        find.text('The price range excludes a repair deduction.'),
         140,
         scrollable: find.byType(Scrollable).last,
       );
@@ -1121,10 +1198,11 @@ void main() {
 
     extractions.single.complete(http.Response('Gateway Timeout', 504));
     await t.pumpAndSettle();
-    expect(find.text('Reading the screenshot took too long.'), findsOneWidget);
+    expect(find.text('Reading the screenshot took too long.'), findsNothing);
+    expect(find.text('Continue with listing details'), findsOneWidget);
     expect(find.text('Check the details'), findsNothing);
     await capture(t, previewKey, 'screenshot-extraction-timeout-320');
-    await t.tap(find.text('Retry extraction'));
+    await t.tap(find.text('Read again'));
     await t.pump();
     expect(find.text('Reading screenshot…'), findsOneWidget);
     expect(extractions, hasLength(2));
@@ -1345,11 +1423,8 @@ void main() {
     expect(find.byKey(const ValueKey('screenshot-scan-line')), findsNothing);
     extractions.single.complete(extracted({}));
     await t.pumpAndSettle();
-    expect(
-      find.text('No listing details could be read from this image.'),
-      findsOneWidget,
-    );
-    expect(find.text('Retry extraction'), findsNothing);
+    expect(find.text('Continue with listing details'), findsOneWidget);
+    expect(find.text('Read again'), findsNothing);
 
     selected = File('assets/sample_shorthand.png');
     await pickScreenshot(t, 'Choose another screenshot');
@@ -1394,7 +1469,7 @@ void main() {
   });
 
   testWidgets(
-    'sent chat appears while typing and a failed reply can be retried at 320',
+    'sent chat appears while typing and gets a fallback reply at 320',
     (t) async {
       t.view.physicalSize = const Size(320, 780);
       t.view.devicePixelRatio = 1;
@@ -1452,17 +1527,22 @@ void main() {
       await t.pumpAndSettle();
       expect(typing, findsNothing);
       expect(find.text(message), findsOneWidget);
-      expect(find.text(error), findsOneWidget);
+      expect(find.text(error), findsNothing);
+      expect(find.text('Retry'), findsNothing);
+      final session = t.widget<ChatScreen>(find.byType(ChatScreen)).session;
+      final fallback = session.evaluation.sellerCheck;
+      expect(find.text(fallback), findsOneWidget);
       expect(t.widget<TextField>(composer).controller!.text, draft);
 
-      await t.tap(find.text('Retry'));
+      await t.tap(send);
       await t.pump();
       expect(typing, findsOneWidget);
       expect(requests, hasLength(2));
-      expect(requests.last, requests.first);
-      expect(find.text(message), findsOneWidget);
-      expect(find.text(error), findsNothing);
-      expect(t.widget<TextField>(composer).controller!.text, draft);
+      expect(requests.last['message'], draft);
+      expect(requests.last['history'], [
+        {'role': 'user', 'content': message},
+        {'role': 'assistant', 'content': fallback},
+      ]);
 
       await t.tap(find.byTooltip('Back to evaluation'));
       await t.pumpAndSettle();
@@ -1700,7 +1780,7 @@ void main() {
       failedUpdate.complete();
       await t.pump();
       expect(
-        find.text('The comparison server is unavailable. Try again.'),
+        find.text('Your details are still here. Try the comparison again.'),
         findsOneWidget,
       );
       expect(session.listing.battery, 94);

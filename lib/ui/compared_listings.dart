@@ -156,63 +156,72 @@ class EvidenceScreen extends StatelessWidget {
     );
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _ListingPageHeader(title: 'Compared listings', listing: e.listing),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-                children: [
-                  if (e.enough)
-                    _SummaryPair(
-                      _SummaryPrice(
-                        label: 'Median asking price',
-                        price: pesos(e.medianAskingPrice),
-                        highlight: true,
-                        large: true,
-                      ),
-                      countCard,
-                      firstFlex: 6,
-                      secondFlex: 5,
-                    )
-                  else
-                    countCard,
-                  const SizedBox(height: 12),
-                  if (e.enough)
-                    _EvidenceDetails(evaluation: e)
-                  else ...[
-                    Text(
-                      e.stoppedReason ?? 'Not enough listings to compare',
-                      style: textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (e.stoppedReason == null)
-                      Text(
-                        'At least ${e.requiredMatches} matches are needed for a price range.',
-                        style: textTheme.bodySmall,
-                      ),
-                  ],
-                  if (count > 0) ...[
-                    const SizedBox(height: 18),
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        e.usesCollectedDataset
-                            ? 'Listings used'
-                            : 'Sample listings',
-                        style: textTheme.titleLarge,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    for (final (index, listing) in e.matches.indexed)
-                      _ComparedListingRow(listing: listing, index: index),
-                  ],
-                ],
+        child: _ContentWidth(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _ListingPageHeader(
+                title: 'Compared listings',
+                listing: e.listing,
               ),
-            ),
-          ],
+              Expanded(
+                child: _ResponsiveList(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                  primaryFlex: 4,
+                  secondaryFlex: 6,
+                  stackedGap: count > 0 ? 18 : 0,
+                  primary: [
+                    if (e.enough)
+                      _SummaryPair(
+                        _SummaryPrice(
+                          label: 'Median asking price',
+                          price: pesos(e.medianAskingPrice),
+                          highlight: true,
+                          large: true,
+                        ),
+                        countCard,
+                        firstFlex: 6,
+                        secondFlex: 5,
+                      )
+                    else
+                      countCard,
+                    const SizedBox(height: 12),
+                    if (e.enough)
+                      _EvidenceDetails(evaluation: e)
+                    else ...[
+                      Text(
+                        e.stoppedReason ?? 'Not enough listings to compare',
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (e.stoppedReason == null)
+                        Text(
+                          'At least ${e.requiredMatches} matches are needed for a price range.',
+                          style: textTheme.bodySmall,
+                        ),
+                    ],
+                  ],
+                  secondary: [
+                    if (count > 0) ...[
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          e.usesCollectedDataset
+                              ? 'Listings used'
+                              : 'Sample listings',
+                          style: textTheme.titleLarge,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      for (final (index, listing) in e.matches.indexed)
+                        _ComparedListingRow(listing: listing, index: index),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

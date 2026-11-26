@@ -16,6 +16,7 @@ part 'chat_reply.dart';
 part 'evaluation_summary.dart';
 part 'home_actions.dart';
 part 'processing_screen.dart';
+part 'responsive_layout.dart';
 part 'review_details.dart';
 part 'screenshot_extraction.dart';
 
@@ -25,6 +26,8 @@ const canvas = Color.fromARGB(255, 255, 255, 237);
 const line = Color(0xFFDDE1E0);
 const lime = Color(0xFFC8F35A);
 const _referenceBasis = 'From listings with no reported defects.';
+const _comparisonRecovery =
+    'Your details are still here. Try the comparison again.';
 
 // A widget can still receive a second action while its route animates out.
 bool _canDismissRoute(BuildContext context) =>
@@ -278,49 +281,51 @@ class PageFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-            child: Row(
-              spacing: 12,
-              children: [
-                if (back)
-                  CircleControl(
-                    icon: Icons.arrow_back_rounded,
-                    label: 'Back',
-                    onTap: onBack ?? () => _dismissRoute(context),
-                  ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 3,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          title,
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w700,
-                              ),
+      child: _ContentWidth(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+              child: Row(
+                spacing: 12,
+                children: [
+                  if (back)
+                    CircleControl(
+                      icon: Icons.arrow_back_rounded,
+                      label: 'Back',
+                      onTap: onBack ?? () => _dismissRoute(context),
+                    ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 3,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            title,
+                            style: Theme.of(context).textTheme.headlineMedium
+                                ?.copyWith(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
                         ),
-                      ),
-                      if (subtitle != null)
-                        Text(
-                          subtitle!,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                    ],
+                        if (subtitle != null)
+                          Text(
+                            subtitle!,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          Expanded(child: child),
-        ],
+            Expanded(child: child),
+          ],
+        ),
       ),
     ),
     bottomNavigationBar: bottom == null
@@ -329,7 +334,7 @@ class PageFrame extends StatelessWidget {
             top: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-              child: bottom,
+              child: _ContentWidth(maxWidth: 460, child: bottom!),
             ),
           ),
   );
@@ -452,6 +457,7 @@ Future<void> showImagePreview(BuildContext context, Listing listing) =>
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 920),
       builder: (context) => _ScreenshotGallery(listing: listing),
     );
 
@@ -739,32 +745,36 @@ class _StartScreenState extends State<StartScreen> {
       ),
       body: SafeArea(
         bottom: false,
-        child: IndexedStack(
-          index: selectedTab,
-          children: [
-            Column(
-              children: [
-                SessionHeader(
-                  onNewCheck: session == null ? null : workspace.newCheck,
-                  showWordmark: session == null,
-                ),
-                Expanded(
-                  child: session != null
-                      ? EvaluationScreen(
-                          key: ObjectKey(session),
-                          session: session,
-                        )
-                      : _HomeActions(
-                          onUpload: pickingScreenshot ? null : uploadScreenshot,
-                          onManual: pickingScreenshot
-                              ? null
-                              : () => open(Listing()),
-                        ),
-                ),
-              ],
-            ),
-            const GuestProfile(),
-          ],
+        child: _ContentWidth(
+          child: IndexedStack(
+            index: selectedTab,
+            children: [
+              Column(
+                children: [
+                  SessionHeader(
+                    onNewCheck: session == null ? null : workspace.newCheck,
+                    showWordmark: session == null,
+                  ),
+                  Expanded(
+                    child: session != null
+                        ? EvaluationScreen(
+                            key: ObjectKey(session),
+                            session: session,
+                          )
+                        : _HomeActions(
+                            onUpload: pickingScreenshot
+                                ? null
+                                : uploadScreenshot,
+                            onManual: pickingScreenshot
+                                ? null
+                                : () => open(Listing()),
+                          ),
+                  ),
+                ],
+              ),
+              const GuestProfile(),
+            ],
+          ),
         ),
       ),
     );
@@ -787,48 +797,54 @@ class HomeProfileBar extends StatelessWidget {
         border: Border(top: BorderSide(color: line)),
       ),
       padding: const EdgeInsets.only(top: 1),
-      child: Row(
-        children: [
-          for (var index = 0; index < 2; index++)
-            Expanded(
-              child: Semantics(
-                selected: selectedIndex == index,
-                child: TextButton(
-                  key: ValueKey(index == 0 ? 'home-tab' : 'profile-tab'),
-                  onPressed: () => onSelected(index),
-                  style: TextButton.styleFrom(
-                    foregroundColor: selectedIndex == index ? ink : muted,
-                    backgroundColor: Colors.transparent,
-                    minimumSize: const Size(double.infinity, 60),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontFamily: 'Inter',
-                      fontSize: 14,
-                      fontWeight: selectedIndex == index
-                          ? FontWeight.w600
-                          : FontWeight.w400,
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 16,
-                    ),
-                    shape: const RoundedRectangleBorder(),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        index == 0 ? Icons.home_outlined : Icons.person_outline,
-                        size: 22,
+      child: _ContentWidth(
+        maxWidth: 640,
+        child: Row(
+          children: [
+            for (var index = 0; index < 2; index++)
+              Expanded(
+                child: Semantics(
+                  selected: selectedIndex == index,
+                  child: TextButton(
+                    key: ValueKey(index == 0 ? 'home-tab' : 'profile-tab'),
+                    onPressed: () => onSelected(index),
+                    style: TextButton.styleFrom(
+                      foregroundColor: selectedIndex == index ? ink : muted,
+                      backgroundColor: Colors.transparent,
+                      minimumSize: const Size(double.infinity, 60),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      textStyle: Theme.of(context).textTheme.labelLarge
+                          ?.copyWith(
+                            fontFamily: 'Inter',
+                            fontSize: 14,
+                            fontWeight: selectedIndex == index
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                          ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 16,
                       ),
-                      const SizedBox(width: 8),
-                      Flexible(child: Text(index == 0 ? 'Home' : 'Profile')),
-                    ],
+                      shape: const RoundedRectangleBorder(),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          index == 0
+                              ? Icons.home_outlined
+                              : Icons.person_outline,
+                          size: 22,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(child: Text(index == 0 ? 'Home' : 'Profile')),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     ),
   );
@@ -1119,12 +1135,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     try {
       final result = await assistant.extractScreenshots(selected.screenshots);
       if (result.values.isEmpty && result.conflicts.isEmpty) {
-        throw AssistantRequestFailed(
-          selected.screenshots.length == 1
-              ? 'No listing details could be read from this image.'
-              : 'No listing details could be read from these screenshots.',
-          canRetry: false,
-        );
+        throw const AssistantRequestFailed(canRetry: false);
       }
       if (mounted &&
           identical(pendingScreenshot, selected) &&
@@ -1220,8 +1231,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
         snapshot,
         request ?? Future.sync(() => Evaluation(snapshot)),
       );
-    } on EvaluationRequestFailed catch (error) {
-      if (mounted) setState(() => comparisonError = error.message);
+    } on EvaluationRequestFailed {
+      if (mounted) setState(() => comparisonError = _comparisonRecovery);
       return;
     } finally {
       if (mounted) setState(() => comparing = false);
@@ -1316,7 +1327,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (comparisonError case final message?) ...[
-            Text(message, style: TextStyle(color: errorColor)),
+            Text(message, style: textTheme.bodySmall),
             const SizedBox(height: 8),
           ],
           FilledButton(
@@ -1327,9 +1338,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
           ),
         ],
       ),
-      child: ListView(
+      child: _ResponsiveList(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        children: [
+        primary: [
           if (draft.sample || draft.image != null) ...[
             _ReviewScreenshotRow(
               listing: draft,
@@ -1389,7 +1400,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
           ],
           const SizedBox(height: 10),
           _SummaryPair(card('Model'), card('Storage')),
-          const SizedBox(height: 12),
+        ],
+        secondary: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
@@ -1832,11 +1844,11 @@ class _EvaluationScreenState extends State<EvaluationScreen> {
         try {
           result = await _showComparisonProgress(context, updated, request);
           if (result == null) return;
-        } on EvaluationRequestFailed catch (error) {
+        } on EvaluationRequestFailed {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(error.message),
+                content: const Text(_comparisonRecovery),
                 action: SnackBarAction(
                   label: 'Retry',
                   onPressed: () {
@@ -1886,6 +1898,7 @@ class _EvaluationScreenState extends State<EvaluationScreen> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
+      constraints: const BoxConstraints(maxWidth: 760),
       builder: (_) => _PriceBreakdown(evaluation: evaluation),
     );
     if (!mounted || retry != true || comparing) return;
@@ -1918,10 +1931,12 @@ class _EvaluationScreenState extends State<EvaluationScreen> {
     return Column(
       children: [
         Expanded(
-          child: ListView(
+          child: _ResponsiveList(
             controller: scroll,
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
-            children: [
+            primaryFlex: 6,
+            secondaryFlex: 5,
+            primary: [
               Text(
                 '${l.value('Model')} · ${l.value('Storage')}',
                 style: textTheme.titleLarge?.copyWith(
@@ -1954,7 +1969,8 @@ class _EvaluationScreenState extends State<EvaluationScreen> {
                 ),
                 const Divider(height: 1),
               ],
-              const SizedBox(height: 12),
+            ],
+            secondary: [
               if (e.stoppedReason == null)
                 _SummaryPair(
                   _SummaryAction(
@@ -2014,8 +2030,8 @@ class _EvaluationScreenState extends State<EvaluationScreen> {
 
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-          child: SizedBox(
-            width: double.infinity,
+          child: _ContentWidth(
+            maxWidth: 460,
             child: FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: ink,
@@ -2277,12 +2293,12 @@ class _ChatScreenState extends State<ChatScreen> {
     });
   }
 
-  Future<void> send({String? question, Message? retry}) async {
-    final input = (retry?.text ?? question ?? composer.text).trim();
+  Future<void> send({String? question}) async {
+    final input = (question ?? composer.text).trim();
     if (input.isEmpty || sending || !_canDismissRoute(context)) return;
     final session = widget.session;
     final assistant = CheckHistoryScope.workspace(context).assistant;
-    final fromComposer = question == null && retry == null;
+    final fromComposer = question == null;
     if (assistant == null) {
       setState(() {
         session.send(input);
@@ -2292,17 +2308,16 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
     if (input.runes.length > AssistantApi.maxChatMessageLength) return;
-    if (!session.startChat(retry ?? Message(input, buyer: true))) return;
+    if (!session.startChat(Message(input, buyer: true))) return;
     if (fromComposer) composer.clear();
 
     ListingChatReply? reply;
-    String? errorText;
     try {
       reply = await assistant.chat(session, input);
-    } on AssistantRequestFailed catch (error) {
-      errorText = error.message;
+    } on AssistantRequestFailed {
+      // The session can answer from the current evaluation without the API.
     } finally {
-      session.finishChat(reply, error: errorText);
+      session.finishChat(reply);
     }
   }
 
@@ -2335,163 +2350,147 @@ class _ChatScreenState extends State<ChatScreen> {
         aiEnabled && draft.runes.length > AssistantApi.maxChatMessageLength;
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _ListingPageHeader(
-              title: 'Ask Second Look',
-              listing: s.listing,
-              backLabel: 'Back to evaluation',
-            ),
-            Expanded(
-              child: ListView(
-                controller: scroll,
-                padding: empty
-                    ? const EdgeInsets.fromLTRB(18, 26, 18, 16)
-                    : const EdgeInsets.all(20),
-                children: [
-                  if (empty)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 8,
-                      children: [
-                        for (final question in [
-                          s.comparisonQuestion,
-                          Session.sellerQuestion,
-                          Session.fairOfferQuestion,
-                        ])
-                          OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(0, 48),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 10,
-                              ),
-                              side: const BorderSide(color: line),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            onPressed: () => send(question: question),
-                            child: Row(
-                              spacing: 12,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    question,
-                                    style: textTheme.bodyMedium,
-                                  ),
-                                ),
-                                const Icon(Icons.arrow_outward, size: 18),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                  for (final m in s.messages)
-                    _ChatBubble(
-                      key: !m.buyer && identical(m, lastMessage)
-                          ? latestReply
-                          : null,
-                      buyer: m.buyer,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+        child: _ContentWidth(
+          maxWidth: 940,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _ListingPageHeader(
+                title: 'Ask Second Look',
+                listing: s.listing,
+                backLabel: 'Back to evaluation',
+              ),
+              Expanded(
+                child: ListView(
+                  controller: scroll,
+                  padding: empty
+                      ? const EdgeInsets.fromLTRB(18, 26, 18, 16)
+                      : const EdgeInsets.all(20),
+                  children: [
+                    if (empty)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: 8,
                         children: [
-                          if (m.buyer || m.proposal)
-                            Text(m.text)
-                          else
-                            _ChatReplyText(m.text),
-                          if (m.sendError case final error?) ...[
-                            const SizedBox(height: 8),
-                            Semantics(
-                              liveRegion: true,
-                              child: Text(
-                                error,
-                                style: textTheme.bodySmall?.copyWith(
-                                  color: errorColor,
+                          for (final question in [
+                            s.comparisonQuestion,
+                            Session.sellerQuestion,
+                            Session.fairOfferQuestion,
+                          ])
+                            OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size(0, 48),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 10,
+                                ),
+                                side: const BorderSide(color: line),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
-                            ),
-                            TextButton(
-                              style: TextButton.styleFrom(
-                                padding: EdgeInsets.zero,
+                              onPressed: () => send(question: question),
+                              child: Row(
+                                spacing: 12,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      question,
+                                      style: textTheme.bodyMedium,
+                                    ),
+                                  ),
+                                  const Icon(Icons.arrow_outward, size: 18),
+                                ],
                               ),
-                              onPressed: sending ? null : () => send(retry: m),
-                              child: const Text('Retry'),
-                            ),
-                          ],
-                          if (identical(m, pending))
-                            TextButton(
-                              style: TextButton.styleFrom(
-                                padding: EdgeInsets.zero,
-                              ),
-                              onPressed: sending ? null : review,
-                              child: const Text('Review update'),
                             ),
                         ],
                       ),
-                    ),
-                  if (sending) const _ChatBubble(child: _TypingIndicator()),
-                ],
-              ),
-            ),
-            if (tooLong)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  AssistantApi.chatLengthError,
-                  style: textTheme.bodySmall?.copyWith(color: errorColor),
-                ),
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: line),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                padding: const EdgeInsets.fromLTRB(16, 2, 5, 2),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  spacing: 4,
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: composer,
-                        minLines: 1,
-                        maxLines: 4,
-                        textInputAction: TextInputAction.send,
-                        onSubmitted: (_) => send(),
-                        onChanged: (_) => setState(() {}),
-                        decoration: const InputDecoration(
-                          hintText: 'Ask a question or add a detail…',
-                          hintMaxLines: 2,
-                          contentPadding: EdgeInsets.symmetric(vertical: 12),
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          filled: false,
+                    for (final m in s.messages)
+                      _ChatBubble(
+                        key: !m.buyer && identical(m, lastMessage)
+                            ? latestReply
+                            : null,
+                        buyer: m.buyer,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (m.buyer || m.proposal)
+                              Text(m.text)
+                            else
+                              _ChatReplyText(m.text),
+                            if (identical(m, pending))
+                              TextButton(
+                                style: TextButton.styleFrom(
+                                  padding: EdgeInsets.zero,
+                                ),
+                                onPressed: sending ? null : review,
+                                child: const Text('Review update'),
+                              ),
+                          ],
                         ),
                       ),
-                    ),
-                    IconButton.filled(
-                      style: IconButton.styleFrom(
-                        backgroundColor: ink,
-                        disabledBackgroundColor: const Color(0xFFE5E5E5),
-                        disabledForegroundColor: const Color(0xFF929292),
-                      ),
-                      onPressed: sending || draft.isEmpty || tooLong
-                          ? null
-                          : () => send(),
-                      tooltip: 'Send message',
-                      icon: const Icon(Icons.arrow_upward, size: 22),
-                    ),
+                    if (sending) const _ChatBubble(child: _TypingIndicator()),
                   ],
                 ),
               ),
-            ),
-          ],
+              if (tooLong)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    AssistantApi.chatLengthError,
+                    style: textTheme.bodySmall?.copyWith(color: errorColor),
+                  ),
+                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: line),
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  padding: const EdgeInsets.fromLTRB(16, 2, 5, 2),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    spacing: 4,
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: composer,
+                          minLines: 1,
+                          maxLines: 4,
+                          textInputAction: TextInputAction.send,
+                          onSubmitted: (_) => send(),
+                          onChanged: (_) => setState(() {}),
+                          decoration: const InputDecoration(
+                            hintText: 'Ask a question or add a detail…',
+                            hintMaxLines: 2,
+                            contentPadding: EdgeInsets.symmetric(vertical: 12),
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            filled: false,
+                          ),
+                        ),
+                      ),
+                      IconButton.filled(
+                        style: IconButton.styleFrom(
+                          backgroundColor: ink,
+                          disabledBackgroundColor: const Color(0xFFE5E5E5),
+                          disabledForegroundColor: const Color(0xFF929292),
+                        ),
+                        onPressed: sending || draft.isEmpty || tooLong
+                            ? null
+                            : () => send(),
+                        tooltip: 'Send message',
+                        icon: const Icon(Icons.arrow_upward, size: 22),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -2510,7 +2509,7 @@ class _ChatBubble extends StatelessWidget {
     child: Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: EdgeInsets.symmetric(horizontal: 14, vertical: buyer ? 10 : 12),
-      constraints: const BoxConstraints(maxWidth: 460),
+      constraints: const BoxConstraints(maxWidth: 620),
       decoration: BoxDecoration(
         color: buyer ? _rangeSurface : Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -2608,8 +2607,8 @@ class _UpdateSheetState extends State<UpdateSheet> {
       try {
         result = await _showComparisonProgress(context, draft, request);
         if (result == null) return;
-      } on EvaluationRequestFailed catch (error) {
-        if (mounted) setState(() => comparisonError = error.message);
+      } on EvaluationRequestFailed {
+        if (mounted) setState(() => comparisonError = _comparisonRecovery);
         return;
       } finally {
         if (mounted) setState(() => comparing = false);
@@ -2734,10 +2733,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
               ],
               const SizedBox(height: 20),
               if (comparisonError case final message?) ...[
-                Text(
-                  message,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
+                Text(message, style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 8),
               ],
               FilledButton(

@@ -104,12 +104,10 @@ class _ScreenshotExtractionScreen extends StatelessWidget {
       onBack: onBack,
       title: failure == null
           ? (multiple ? 'Reading screenshots…' : 'Reading screenshot…')
-          : (multiple
-                ? 'Couldn’t read the screenshots'
-                : 'Couldn’t read the screenshot'),
-      message:
-          failure?.message ??
-          'You can review and edit the details before comparing prices.',
+          : 'Continue with listing details',
+      message: failure == null
+          ? 'You can review and edit the details before comparing prices.'
+          : 'Keep your screenshot as a reference while you fill in the details.',
       visual: SizedBox(
         width: 116,
         height: 152,
@@ -118,27 +116,31 @@ class _ScreenshotExtractionScreen extends StatelessWidget {
             : Screenshot(listing: listing),
       ),
       actions: [
-        if (failure != null) ...[
+        if (failure case final recovery?) ...[
           FilledButton(
-            onPressed: failure.canRetry ? onRetry : onChooseAnother,
-            child: Text(
-              failure.canRetry ? 'Retry extraction' : chooseLabel,
+            onPressed: onManual,
+            child: const Text(
+              'Enter details manually',
               textAlign: TextAlign.center,
             ),
           ),
-          if (failure.canRetry)
+          if (recovery.canRetry)
             TextButton(
-              onPressed: onChooseAnother,
-              child: Text(chooseLabel, textAlign: TextAlign.center),
+              onPressed: onRetry,
+              child: const Text('Read again', textAlign: TextAlign.center),
             ),
-        ],
-        TextButton(
-          onPressed: onManual,
-          child: const Text(
-            'Enter details manually',
-            textAlign: TextAlign.center,
+          TextButton(
+            onPressed: onChooseAnother,
+            child: Text(chooseLabel, textAlign: TextAlign.center),
           ),
-        ),
+        ] else
+          TextButton(
+            onPressed: onManual,
+            child: const Text(
+              'Enter details manually',
+              textAlign: TextAlign.center,
+            ),
+          ),
       ],
     );
   }

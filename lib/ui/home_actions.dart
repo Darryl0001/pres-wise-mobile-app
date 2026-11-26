@@ -8,69 +8,77 @@ class _HomeActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, viewport) => SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        16,
-        (viewport.maxHeight * .1).clamp(20.0, 64.0),
-        16,
-        24,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    'Got a second hand\niPhone to check?',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      height: 1.14,
+    builder: (context, viewport) {
+      final wide = viewport.maxWidth >= _splitLayoutWidth + 64;
+      return SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          wide ? 32 : 16,
+          (viewport.maxHeight * .1).clamp(20.0, wide ? 96.0 : 64.0),
+          wide ? 32 : 16,
+          24,
+        ),
+        child: _ContentWidth(
+          maxWidth: wide ? 1056 : 640,
+          child: _AdaptiveColumns(
+            primaryFlex: 5,
+            secondaryFlex: 6,
+            stackedGap: 28,
+            align: CrossAxisAlignment.center,
+            primary: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  wide
+                      ? 'Got a second hand iPhone to check?'
+                      : 'Got a second hand\niPhone to check?',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontSize: wide ? 44 : 28,
+                    fontWeight: FontWeight.w800,
+                    height: 1.14,
+                  ),
+                ),
+              ),
+            ),
+            secondary: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 16,
+              children: [
+                _UploadScreenshotCard(onPressed: onUpload),
+                OutlinedButton(
+                  onPressed: onManual,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: ink,
+                    side: const BorderSide(color: line),
+                    minimumSize: const Size(double.infinity, 58),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    textStyle: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                ),
-              ),
-              const SizedBox(height: 28),
-              _UploadScreenshotCard(onPressed: onUpload),
-              const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: onManual,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: ink,
-                  side: const BorderSide(color: line),
-                  minimumSize: const Size(double.infinity, 58),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  textStyle: const TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                  child: const Row(
+                    spacing: 12,
+                    children: [
+                      Icon(Icons.edit_square, size: 22),
+                      Expanded(child: Text('Enter details manually')),
+                      Icon(Icons.arrow_outward, size: 18),
+                    ],
                   ),
                 ),
-                child: const Row(
-                  spacing: 12,
-                  children: [
-                    Icon(Icons.edit_square, size: 22),
-                    Expanded(child: Text('Enter details manually')),
-                    Icon(Icons.arrow_outward, size: 18),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    ),
+      );
+    },
   );
 }
 
@@ -91,22 +99,22 @@ class _UploadScreenshotCard extends StatelessWidget {
     child: LayoutBuilder(
       builder: (context, bounds) {
         final width = bounds.maxWidth;
-        final titleSize = width < 330 ? 22.0 : 24.0;
+        final titleSize = width >= 400 ? 32.0 : (width < 330 ? 22.0 : 24.0);
+        final cardHeight = width >= 400
+            ? (width * .50).clamp(212.0, 280.0)
+            : (width * .53).clamp(152.0, 200.0);
         final scaledTitleSize = MediaQuery.textScalerOf(context)
             .scale(titleSize);
-        final artworkWidth = (width - scaledTitleSize * 6 - 20).clamp(
-          0.0,
-          width * .48,
-        );
+        final artworkWidth = (width - scaledTitleSize * 6 - 20)
+            .clamp(0.0, math.min(width * .48, cardHeight - 14))
+            .toDouble();
         final showArtwork = artworkWidth >= 66;
         return Stack(
           children: [
             SizedBox(
               width: width,
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: (width * .53).clamp(152.0, 200.0),
-                ),
+                constraints: BoxConstraints(minHeight: cardHeight),
                 child: Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(
                     20,
