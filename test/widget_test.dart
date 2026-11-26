@@ -2278,7 +2278,7 @@ void main() {
     expect(t.takeException(), isNull);
   });
   testWidgets(
-    'Home and Profile preserve evaluation, scroll and history at 320',
+    'Home opens the start screen and saves evaluation edits in history at 320',
     (t) async {
       t.view.physicalSize = const Size(320, 844);
       t.view.devicePixelRatio = 1;
@@ -2303,7 +2303,6 @@ void main() {
       expect(find.text('Upload screenshots'), findsOneWidget);
       await openFixture(t, Listing.demo());
       await tapText(t, 'Compare price');
-      final evaluation = t.element(find.byType(EvaluationScreen));
       expect(
         t
             .getBottomLeft(
@@ -2312,53 +2311,35 @@ void main() {
             .dy,
         lessThan(t.getTopLeft(find.byType(HomeProfileBar)).dy),
       );
-      final sample = find.text('Listing details');
-      await t.scrollUntilVisible(
-        sample,
-        400,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await t.pumpAndSettle();
-      final position = t
-          .state<ScrollableState>(find.byType(Scrollable).first)
-          .position;
-      final offset = position.pixels;
+      await tapText(t, 'Listing details');
+      await tapEvaluationField(t, 'Asking price');
+      await t.enterText(find.byType(TextField), '22500');
+      await tapText(t, 'Save detail');
+
+      await select('home');
+      expect(find.text('Upload screenshots'), findsOneWidget);
+      expect(find.text('Enter details manually'), findsOneWidget);
+      expect(find.byType(EvaluationScreen), findsNothing);
+
+      await select('home');
+      expect(find.text('Upload screenshots'), findsOneWidget);
+      await openHistory(t);
+      expect(find.text('₱22,500'), findsOneWidget);
+      await tapText(t, 'iPhone 13 · 128 GB');
       expect(
-        t.getBottomLeft(sample).dy,
-        lessThanOrEqualTo(
-          t
-              .getTopLeft(
-                find.widgetWithText(FilledButton, 'Ask about this listing'),
-              )
-              .dy,
-        ),
+        t
+            .widget<EvaluationScreen>(find.byType(EvaluationScreen))
+            .session
+            .listing
+            .price,
+        22500,
       );
+
       await select('profile');
       expect(find.text('Guest'), findsOneWidget);
-      expect(find.text('New +'), findsNothing);
-      await select('home');
-      expect(
-        identical(t.element(find.byType(EvaluationScreen)), evaluation),
-        isTrue,
-      );
-      expect(position.pixels, offset);
-      expect(find.text('New +'), findsOneWidget);
-      await openHistory(t);
-      expect(find.text('History'), findsOneWidget);
-      await t.tap(find.byTooltip('Close history'));
-      await t.pumpAndSettle();
-      await tapText(t, 'New +');
-      await select('profile');
       await select('home');
       expect(find.text('Upload screenshots'), findsOneWidget);
       expect(find.byType(EvaluationScreen), findsNothing);
-      await openHistory(t);
-      await tapText(t, 'iPhone 13 · 128 GB');
-      expect(find.text('Fair Price'), findsOneWidget);
-      await select('profile');
-      await select('home');
-      expect(find.text('iPhone 13 · 128 GB'), findsOneWidget);
-      expect(find.text('Fair Price'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );

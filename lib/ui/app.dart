@@ -731,7 +731,10 @@ class _StartScreenState extends State<StartScreen> {
         top: false,
         child: HomeProfileBar(
           selectedIndex: selectedTab,
-          onSelected: (index) => setState(() => selectedTab = index),
+          onSelected: (index) {
+            if (index == 0 && session != null) workspace.newCheck();
+            if (selectedTab != index) setState(() => selectedTab = index);
+          },
         ),
       ),
       body: SafeArea(
