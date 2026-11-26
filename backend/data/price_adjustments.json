@@ -1,0 +1,204 @@
+[
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["face_id_failure"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-19",
+    "sample_end": "2026-08-19",
+    "pairs": [
+      {"battery_health": 77, "repairs": "No repairs", "working_price": 13200, "fault_price": 11800},
+      {"battery_health": 79, "repairs": null, "working_price": 14100, "fault_price": 12800},
+      {"battery_health": 82, "repairs": "Screen replaced", "working_price": 14700, "fault_price": 13300},
+      {"battery_health": 84, "repairs": "No repairs", "working_price": 15100, "fault_price": 13500},
+      {"battery_health": 87, "repairs": null, "working_price": 15700, "fault_price": 14300},
+      {"battery_health": 89, "repairs": "No repairs", "working_price": 16300, "fault_price": 14700},
+      {"battery_health": 92, "repairs": "No repairs", "working_price": 16800, "fault_price": 15100},
+      {"battery_health": 96, "repairs": "No repairs", "working_price": 17700, "fault_price": 16200}
+    ]
+  },
+  {
+    "model": "iPhone 11",
+    "storage": "128 GB",
+    "defect_codes": ["face_id_failure", "screen_crack"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-19",
+    "sample_end": "2026-08-19",
+    "pairs": [
+      {"battery_health": null, "repairs": null, "working_price": 8200, "fault_price": 5500},
+      {"battery_health": 72, "repairs": "Screen replaced", "working_price": 8000, "fault_price": 5700},
+      {"battery_health": 77, "repairs": "No repairs", "working_price": 8550, "fault_price": 6250},
+      {"battery_health": 82, "repairs": "Screen replaced", "working_price": 9000, "fault_price": 6500},
+      {"battery_health": 85, "repairs": "Battery replaced", "working_price": 9400, "fault_price": 6900},
+      {"battery_health": 88, "repairs": "No repairs", "working_price": 9800, "fault_price": 7250},
+      {"battery_health": 92, "repairs": "Screen replaced", "working_price": 10400, "fault_price": 7950},
+      {"battery_health": 96, "repairs": "No repairs", "working_price": 10800, "fault_price": 8250}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["face_id_failure", "screen_crack"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-19",
+    "sample_end": "2026-08-19",
+    "pairs": [
+      {"battery_health": 82, "repairs": null, "working_price": 13200, "fault_price": 10100},
+      {"battery_health": 84, "repairs": null, "working_price": 13900, "fault_price": 10600},
+      {"battery_health": 85, "repairs": null, "working_price": 14600, "fault_price": 11400},
+      {"battery_health": 80, "repairs": null, "working_price": 15100, "fault_price": 11600},
+      {"battery_health": 83, "repairs": null, "working_price": 15900, "fault_price": 12600},
+      {"battery_health": 86, "repairs": null, "working_price": 16400, "fault_price": 13100},
+      {"battery_health": 89, "repairs": null, "working_price": 17000, "fault_price": 13800},
+      {"battery_health": 87, "repairs": null, "working_price": 17600, "fault_price": 14400}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["face_id_failure", "screen_crack"],
+    "listed_condition": null,
+    "sample_start": "2026-07-19",
+    "sample_end": "2026-08-19",
+    "pairs": [
+      {"battery_health": 90, "listed_condition": "Fair", "repairs": null, "working_price": 12100, "fault_price": 8800},
+      {"battery_health": 95, "listed_condition": "Good", "repairs": "Other repair", "working_price": 13900, "fault_price": 10400},
+      {"battery_health": 91, "listed_condition": "Good", "repairs": "No repairs", "working_price": 14900, "fault_price": 11400},
+      {"battery_health": 90, "listed_condition": null, "repairs": null, "working_price": 15300, "fault_price": 11900},
+      {"battery_health": 92, "listed_condition": "Good", "repairs": null, "working_price": 15600, "fault_price": 12100},
+      {"battery_health": 97, "listed_condition": "Excellent", "repairs": "No repairs", "working_price": 16400, "fault_price": 13000},
+      {"battery_health": 98, "listed_condition": "Good", "repairs": "Battery replaced", "working_price": 17000, "fault_price": 13400},
+      {"battery_health": 93, "listed_condition": "Good", "repairs": "No repairs", "working_price": 17400, "fault_price": 13600},
+      {"battery_health": 100, "listed_condition": "Excellent", "repairs": null, "working_price": 17500, "fault_price": 14000},
+      {"battery_health": 98, "listed_condition": "Excellent", "repairs": null, "working_price": 17900, "fault_price": 14500},
+      {"battery_health": 98, "listed_condition": "Good", "repairs": "No repairs", "working_price": 18500, "fault_price": 15000},
+      {"battery_health": 99, "listed_condition": "Excellent", "repairs": "No repairs", "working_price": 19100, "fault_price": 15300}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["charging_port_failure"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-16",
+    "sample_end": "2026-08-22",
+    "pairs": [
+      {"battery_health": 81, "repairs": "No repairs", "working_price": 13200, "fault_price": 11500},
+      {"battery_health": 84, "repairs": "No repairs", "working_price": 13900, "fault_price": 12000},
+      {"battery_health": 83, "repairs": "No repairs", "working_price": 14600, "fault_price": 12700},
+      {"battery_health": 87, "repairs": "No repairs", "working_price": 15100, "fault_price": 13300},
+      {"battery_health": 80, "repairs": "No repairs", "working_price": 15900, "fault_price": 14100},
+      {"battery_health": 85, "repairs": "No repairs", "working_price": 16400, "fault_price": 14400},
+      {"battery_health": 86, "repairs": "No repairs", "working_price": 17000, "fault_price": 15400},
+      {"battery_health": 89, "repairs": "No repairs", "working_price": 17600, "fault_price": 15700}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["screen_crack"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-16",
+    "sample_end": "2026-08-22",
+    "pairs": [
+      {"battery_health": 80, "repairs": "No repairs", "working_price": 13000, "fault_price": 10900},
+      {"battery_health": 83, "repairs": "No repairs", "working_price": 13900, "fault_price": 11800},
+      {"battery_health": 85, "repairs": "No repairs", "working_price": 14600, "fault_price": 12400},
+      {"battery_health": 86, "repairs": "No repairs", "working_price": 15100, "fault_price": 13200},
+      {"battery_health": 82, "repairs": "No repairs", "working_price": 15900, "fault_price": 13400},
+      {"battery_health": 84, "repairs": "No repairs", "working_price": 16600, "fault_price": 14400},
+      {"battery_health": 88, "repairs": "No repairs", "working_price": 17100, "fault_price": 14800},
+      {"battery_health": 89, "repairs": "No repairs", "working_price": 17700, "fault_price": 15300}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["display_failure"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-16",
+    "sample_end": "2026-08-22",
+    "pairs": [
+      {"battery_health": 82, "repairs": "No repairs", "working_price": 13300, "fault_price": 9200},
+      {"battery_health": 81, "repairs": "No repairs", "working_price": 13600, "fault_price": 9600},
+      {"battery_health": 84, "repairs": "No repairs", "working_price": 14900, "fault_price": 10400},
+      {"battery_health": 85, "repairs": "No repairs", "working_price": 15100, "fault_price": 11000},
+      {"battery_health": 88, "repairs": "No repairs", "working_price": 15900, "fault_price": 11600},
+      {"battery_health": 86, "repairs": "No repairs", "working_price": 16700, "fault_price": 12400},
+      {"battery_health": 89, "repairs": "No repairs", "working_price": 17400, "fault_price": 12700},
+      {"battery_health": 89, "repairs": "No repairs", "working_price": 18000, "fault_price": 13400}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["screen_crack", "display_failure"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-16",
+    "sample_end": "2026-08-22",
+    "pairs": [
+      {"battery_health": 82, "repairs": "No repairs", "working_price": 13400, "fault_price": 8500},
+      {"battery_health": 80, "repairs": "No repairs", "working_price": 14000, "fault_price": 9600},
+      {"battery_health": 83, "repairs": "No repairs", "working_price": 14400, "fault_price": 10300},
+      {"battery_health": 86, "repairs": "No repairs", "working_price": 15000, "fault_price": 10600},
+      {"battery_health": 84, "repairs": "No repairs", "working_price": 16000, "fault_price": 11100},
+      {"battery_health": 87, "repairs": "No repairs", "working_price": 16500, "fault_price": 12000},
+      {"battery_health": 89, "repairs": "No repairs", "working_price": 17300, "fault_price": 12300},
+      {"battery_health": 88, "repairs": "No repairs", "working_price": 17600, "fault_price": 12800}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["back_glass_crack"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-16",
+    "sample_end": "2026-08-22",
+    "pairs": [
+      {"battery_health": 82, "repairs": "No repairs", "working_price": 13100, "fault_price": 12000},
+      {"battery_health": 84, "repairs": "No repairs", "working_price": 13800, "fault_price": 12700},
+      {"battery_health": 81, "repairs": "No repairs", "working_price": 14700, "fault_price": 13600},
+      {"battery_health": 86, "repairs": "No repairs", "working_price": 15100, "fault_price": 13800},
+      {"battery_health": 85, "repairs": "No repairs", "working_price": 15900, "fault_price": 15000},
+      {"battery_health": 87, "repairs": "No repairs", "working_price": 16500, "fault_price": 15500},
+      {"battery_health": 89, "repairs": "No repairs", "working_price": 17100, "fault_price": 15900},
+      {"battery_health": 88, "repairs": "No repairs", "working_price": 17700, "fault_price": 16500}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "defect_codes": ["rear_camera_failure"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-16",
+    "sample_end": "2026-08-22",
+    "pairs": [
+      {"battery_health": 81, "repairs": "No repairs", "working_price": 13100, "fault_price": 10500},
+      {"battery_health": 80, "repairs": "No repairs", "working_price": 13700, "fault_price": 11100},
+      {"battery_health": 83, "repairs": "No repairs", "working_price": 14200, "fault_price": 11800},
+      {"battery_health": 86, "repairs": "No repairs", "working_price": 15100, "fault_price": 12700},
+      {"battery_health": 85, "repairs": "No repairs", "working_price": 15900, "fault_price": 13200},
+      {"battery_health": 88, "repairs": "No repairs", "working_price": 16600, "fault_price": 14000},
+      {"battery_health": 89, "repairs": "No repairs", "working_price": 17100, "fault_price": 14500},
+      {"battery_health": 87, "repairs": "No repairs", "working_price": 17600, "fault_price": 15000}
+    ]
+  },
+  {
+    "model": "iPhone 14",
+    "storage": "256 GB",
+    "defect_codes": ["charging_port_failure"],
+    "listed_condition": "Good",
+    "sample_start": "2026-07-16",
+    "sample_end": "2026-08-22",
+    "pairs": [
+      {"battery_health": 90, "repairs": "No repairs", "working_price": 19300, "fault_price": 17300},
+      {"battery_health": 94, "repairs": "No repairs", "working_price": 19900, "fault_price": 18000},
+      {"battery_health": 93, "repairs": "No repairs", "working_price": 20600, "fault_price": 18500},
+      {"battery_health": 97, "repairs": "No repairs", "working_price": 21100, "fault_price": 19200},
+      {"battery_health": 92, "repairs": "No repairs", "working_price": 21700, "fault_price": 19800},
+      {"battery_health": 95, "repairs": "No repairs", "working_price": 22400, "fault_price": 20300},
+      {"battery_health": 99, "repairs": "No repairs", "working_price": 23100, "fault_price": 21200},
+      {"battery_health": 96, "repairs": "No repairs", "working_price": 23900, "fault_price": 21900}
+    ]
+  }
+]

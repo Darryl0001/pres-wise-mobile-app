@@ -1,0 +1,13 @@
+SECOND LOOK
+Concept Paper
+
+Background and objective
+Buying a secondhand iPhone can be difficult when the seller's asking price has little context. Second Look is a Flutter mobile prototype that helps buyers in the Philippines judge the price of a listing they have already found and decide what details to verify with the seller.
+
+How it works
+The buyer selects a screenshot, enters details manually, or tries a bundled demo. Selecting a screenshot opens a local preview and fills in editable demo values. To compare prices, the buyer confirms the model, storage, and a positive asking price. Optional details such as battery health and repairs can stay unknown.
+
+The app compares recent sample listings for the same model and storage. It can narrow the comparison by repair history, listed condition, or battery health when at least eight matches remain. The result shows where the seller's price falls relative to the middle half of the matched asking prices, in Philippine pesos. The buyer can inspect the listings used. For example, the screenshot demo compares a ₱24,500 iPhone 13 (128 GB) with a usual range of ₱20,000 to ₱24,000. With fewer than eight matches, the app shows an insufficient-data message.
+
+Updates and scope
+Scripted chat explains the comparison and can propose a battery-health update from a seller's statement. The app recalculates only after the buyer applies the change. Completed checks and chats stay in History until the app restarts. Screenshots stay on the device. The prototype uses bundled asking prices and simulated screenshot extraction and chat.

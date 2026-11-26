@@ -1,0 +1,133 @@
+{
+  "face_id_failure": {
+    "label": "Face ID failure",
+    "component": "front_camera",
+    "pattern": "(?:no|without) face\\s*id|face\\s*id (?:is )?(?:broken|unavailable|not working|doesn't work|does not work|fails|failure|ayaw gumana|hindi gumagana|di gumagana)|(?:ayaw gumana|hindi gumagana|di gumagana)(?: ang)? face\\s*id",
+    "next_step": "Ask the seller to set up Face ID and unlock the phone with it."
+  },
+  "screen_crack_touch_works": {
+    "label": "cracked screen with working touch",
+    "component": "display",
+    "pattern": "(?:(?:broken|boken|cracked) (?:screen|display|glass)|(?:screen|display|glass) (?:is )?cracked|basag (?:ang )?(?:screen|lcd)),?\\s+\\(?(?:touch(?:screen)? (?:still )?(?:works|responds|is working)|working touch|gumagana(?: pa)? (?:yung |ang )?touch(?:screen)?)\\)?|cracked screen with working touch",
+    "next_step": "Ask to inspect the display and test its touch response before paying.",
+    "replaces": ["screen_crack"]
+  },
+  "screen_crack": {
+    "label": "screen damage",
+    "component": "display",
+    "pattern": "(?:broken|boken|cracked) (?:screen|glass|display|lcd)|(?:screen|glass|display|lcd) (?:is )?(?:broken|boken|cracked)|basag (?:ang )?(?:screen|lcd)|screen damage",
+    "next_step": "Ask to inspect the display and test its touch response before paying.",
+    "inspection_rule": "A crack establishes physical damage. Treat image quality and touch response as unverified unless the seller describes them. Ask about those functions if the estimate depends on them."
+  },
+  "display_failure": {
+    "label": "display failure",
+    "component": "display",
+    "pattern": "black screen|no (?:display|image)|(?:screen|display|lcd) (?:is )?(?:not working|doesn't work|does not work|fails|failure)|(?:walang display|hindi gumagana ang (?:display|lcd))",
+    "next_step": "Ask whether the phone powers on and whether the display shows an image."
+  },
+  "touch_failure": {
+    "label": "touchscreen failure",
+    "component": "display",
+    "pattern": "(?:unresponsive|broken) touch(?:screen)?|no touch response|touch(?:screen)? (?:is )?(?:unresponsive|not working|doesn't work|does not work|fails|failure)|hindi gumagana (?:ang )?touch(?:screen)?",
+    "next_step": "Ask the seller to test touch response across the whole screen."
+  },
+  "display_artifacts": {
+    "label": "display artifacts",
+    "component": "display",
+    "pattern": "dead pixels?|(?:green|white|pink|vertical) lines?(?: on (?:the )?screen)?|screen burn(?: |-)in|screen flicker(?:ing|s)?",
+    "next_step": "Ask for a video of the display on a light and a dark background."
+  },
+  "ghost_touch": {
+    "label": "ghost touch",
+    "component": "display",
+    "pattern": "ghost touch(?:es)?|phantom touch(?:es)?",
+    "next_step": "Ask for a video showing the screen while the phone is left untouched."
+  },
+  "screen_issue": {
+    "label": "unspecified screen issue",
+    "component": "display",
+    "pattern": "(?:screen|display|lcd) (?:issue|problem)s?",
+    "next_step": "Ask whether the display shows an image and responds to touch.",
+    "inspection_rule": "A general screen issue leaves the affected function unclear. Verify the image, brightness and touch response before estimating.",
+    "verify_before_estimate": true
+  },
+  "charging_port_failure": {
+    "label": "charging port failure",
+    "component": "charging",
+    "pattern": "(?:broken|damaged|faulty) charging port|(?:charging|lightning|usb c) port (?:is )?(?:broken|damaged|not working|doesn't work|does not work|fails|failure)|no wired charging|wired charging (?:doesn't work|does not work|not working)|(?:ayaw gumana|hindi gumagana)(?: ang)? charging port",
+    "next_step": "Ask the seller to test wired charging with a working cable."
+  },
+  "charging_issue": {
+    "label": "charging issue",
+    "component": "charging",
+    "pattern": "charging (?:issue|problem)s?|(?:won't|doesn't|does not) charge|ayaw mag ?charge|only charges at an angle",
+    "next_step": "Ask the seller to test another cable and charger and show when the issue occurs.",
+    "inspection_rule": "Ask whether a known working cable and charger can power the phone. A charging report alone does not identify a failed port or battery."
+  },
+  "back_glass_crack": {
+    "label": "cracked back glass",
+    "component": "back_glass",
+    "pattern": "(?:cracked|broken) (?:back glass|rear glass|back cover)|(?:back glass|rear glass|back cover) (?:is )?(?:cracked|broken)|basag (?:ang )?(?:likod|back glass)",
+    "next_step": "Ask for clear photos of the back glass and camera area."
+  },
+  "rear_camera_failure": {
+    "label": "rear camera failure",
+    "component": "rear_camera",
+    "pattern": "(?:no|broken) (?:rear|back) cam(?:era)?|(?:rear|back) cam(?:era)? (?:is )?(?:not working|broken|unavailable|doesn't work|does not work|fails|failure)",
+    "next_step": "Ask the seller to take a photo and record a video with each rear lens.",
+    "inspection_rule": "Use only the camera and modes the seller reports affected. Ask for photos and a short video from the available rear lenses."
+  },
+  "front_camera_issue": {
+    "label": "front camera issue",
+    "component": "front_camera",
+    "pattern": "no front camera(?: portrait)?|(?:front|selfie) cam(?:era)? (?:is )?(?:not working|broken|unavailable|doesn't work|does not work|fails|issue|failure)",
+    "next_step": "Ask the seller to test the front camera and Face ID separately."
+  },
+  "camera_switch_lag": {
+    "label": "camera switching lag",
+    "component": "camera",
+    "pattern": "camera switching lag|camera(?: app)? (?:lags|is delayed) when switching (?:between )?(?:the )?front(?:/|, )(?:rear|back) cameras?",
+    "next_step": "Ask the seller to record a short test switching between the front and rear cameras.",
+    "inspection_rule": "Price only the reported switching delay. Do not infer that a lens is broken or that the symptom requires a hardware repair."
+  },
+  "camera_issue": {
+    "label": "unspecified camera issue",
+    "component": "camera",
+    "pattern": "cam(?:era)? (?:is )?(?:not working|broken|doesn't work|does not work|fails|issue|failure)",
+    "next_step": "Ask which camera or mode fails and request a short test video."
+  },
+  "speaker_issue": {
+    "label": "speaker issue",
+    "component": "audio",
+    "pattern": "(?:(?:recognized|known) )?(?:speakers?|earpieces?|loudspeakers?) (?:is |are )?(?:not working|broken|doesn't work|does not work|fails?|issues?|problems?|faults?|failure)|(?:speakers?|earpieces?|loudspeakers?) (?:crackles?|crackling|sounds? (?:distorted|muffled))(?: (?:during calls|on calls|while playing audio))?|no speaker sound",
+    "next_step": "Ask the seller to move the ringtone volume slider in Sounds & Haptics and test audio on a call.",
+    "inspection_rule": "Use the ringtone volume test and a call to distinguish speaker playback from call audio. Preserve the reported symptom and avoid diagnosing hardware from it alone."
+  },
+  "mobile_data_issue": {
+    "label": "mobile data issue",
+    "component": "cellular",
+    "pattern": "(?:(?:cant|can't|cannot|can not|unable to) (?:use|access|connect to)|no|(?:ayaw gumana|hindi gumagana|di gumagana)(?: ang)?) (?:mobile|cellular) data|(?:mobile|cellular) data (?:is )?(?:not working|doesn't work|does not work|won't work|fails|issues?|problems?)",
+    "next_step": "Ask the seller to test mobile data with Wi-Fi off and confirm which SIM and network they used."
+  },
+  "sim_tray_issue": {
+    "label": "SIM tray issue",
+    "component": "sim_tray",
+    "pattern": "(?:cant|can't|cannot|can not|unable to) (?:insert|put in) (?:(?:a|the|my) )?sim(?: card)?|(?:sim card|sim tray) (?:won't|doesn't|does not) go in|(?:sim tray (?:is )?(?:stuck|jammed|broken|damaged)|(?:stuck|jammed|broken|damaged) sim tray|sim tray (?:won't|doesn't|does not) (?:open|eject))",
+    "next_step": "Ask the seller to demonstrate that the SIM tray opens, closes, and accepts a SIM card."
+  },
+  "unknown_parts": {
+    "label": "unknown parts reported",
+    "component": "parts_history",
+    "pattern": "unknown parts?(?: reported)?(?:(?:\\s*[:—–]\\s*|\\s+)(?:battery|display|screen|camera|logic board))?|unknown (?:battery|display|screen|camera|logic board)(?: part)?|(?:battery|display|screen|camera|logic board) (?:(?:is )?marked |shows? )unknown(?: part)?",
+    "next_step": "Ask for a Parts and Service History screenshot showing which part is marked Unknown.",
+    "inspection_rule": "An Unknown part label can have several causes. Verify the affected part and how it works before estimating a separate price impact.",
+    "verify_before_estimate": true
+  },
+  "minor_scratches": {
+    "label": "minor scratches",
+    "component": "cosmetic_wear",
+    "pattern": "(?:very )?(?:light|minor|hairline|minimal) (?:(?:screen|body) )?scratch(?:es)?(?: on (?:the )?(?:screen|body|frame|back))?",
+    "next_step": "Ask for clear photos of the scratches under good lighting.",
+    "included_in_conditions": ["good", "fair"]
+  }
+}

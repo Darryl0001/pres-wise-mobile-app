@@ -1,0 +1,40 @@
+[
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "listed_condition": "Good",
+    "repairs": "No repairs",
+    "defect_codes": ["face_id_failure"],
+    "listings": [
+      {"id": "demo-13-128-face-id-01", "asking_price": 13000, "location": "Manila", "age_days": 7, "battery_health": 81},
+      {"id": "demo-13-128-face-id-02", "asking_price": 13800, "location": "Makati", "age_days": 18, "battery_health": 84},
+      {"id": "demo-13-128-face-id-03", "asking_price": 14500, "location": "Quezon City", "age_days": 28, "battery_health": 87},
+      {"id": "demo-13-128-face-id-04", "asking_price": 15300, "location": "Pasig", "age_days": 41, "battery_health": 89},
+      {"id": "demo-13-128-face-id-05", "asking_price": 13800, "location": "Bacoor", "age_days": 9, "battery_health": 90},
+      {"id": "demo-13-128-face-id-06", "asking_price": 14300, "location": "Cebu City", "age_days": 14, "battery_health": 91},
+      {"id": "demo-13-128-face-id-07", "asking_price": 15000, "location": "San Juan", "age_days": 20, "battery_health": 92},
+      {"id": "demo-13-128-face-id-08", "asking_price": 15300, "location": "Manila", "age_days": 27, "battery_health": 94},
+      {"id": "demo-13-128-face-id-09", "asking_price": 15900, "location": "Mandaluyong", "age_days": 32, "battery_health": 95},
+      {"id": "demo-13-128-face-id-10", "asking_price": 16100, "location": "Taguig", "age_days": 39, "battery_health": 96},
+      {"id": "demo-13-128-face-id-11", "asking_price": 16600, "location": "Quezon City", "age_days": 45, "battery_health": 97},
+      {"id": "demo-13-128-face-id-12", "asking_price": 16900, "location": "Pasay", "age_days": 53, "battery_health": 99}
+    ]
+  },
+  {
+    "model": "iPhone 13",
+    "storage": "128 GB",
+    "listed_condition": "Good",
+    "repairs": "No repairs",
+    "defect_codes": ["screen_crack_touch_works"],
+    "listings": [
+      {"id": "demo-13-128-cracked-glass-01", "asking_price": 11600, "location": "Marikina", "age_days": 9, "battery_health": 80},
+      {"id": "demo-13-128-cracked-glass-02", "asking_price": 12100, "location": "Pasay", "age_days": 25, "battery_health": 81},
+      {"id": "demo-13-128-cracked-glass-03", "asking_price": 12700, "location": "Manila", "age_days": 12, "battery_health": 82},
+      {"id": "demo-13-128-cracked-glass-04", "asking_price": 13100, "location": "Makati", "age_days": 47, "battery_health": 84},
+      {"id": "demo-13-128-cracked-glass-05", "asking_price": 13800, "location": "Pasig", "age_days": 23, "battery_health": 85},
+      {"id": "demo-13-128-cracked-glass-06", "asking_price": 13900, "location": "Taguig", "age_days": 36, "battery_health": 86},
+      {"id": "demo-13-128-cracked-glass-07", "asking_price": 14800, "location": "Quezon City", "age_days": 68, "battery_health": 87},
+      {"id": "demo-13-128-cracked-glass-08", "asking_price": 15300, "location": "Cebu City", "age_days": 51, "battery_health": 89}
+    ]
+  }
+]

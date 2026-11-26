@@ -1,0 +1,759 @@
+id,model,storage,asking_price,location,age_days,battery_health,listed_condition,repairs,has_defect
+demo-11-64-001,iPhone 11,64 GB,8300,Taguig,87,95,Good,,0
+demo-11-64-002,iPhone 11,64 GB,7700,Santa Rosa,10,74,Good,No repairs,0
+demo-11-64-003,iPhone 11,64 GB,9400,Mandaluyong,11,70,Good,No repairs,0
+demo-11-64-004,iPhone 11,64 GB,9499,Cagayan de Oro,82,80,Excellent,,0
+demo-11-64-005,iPhone 11,64 GB,10490,Mandaue,54,,Good,Battery replaced,0
+demo-11-64-006,iPhone 11,64 GB,7800,Angeles,86,74,Excellent,No repairs,0
+demo-11-64-007,iPhone 11,64 GB,7800,Quezon City,4,80,Good,,0
+demo-11-64-008,iPhone 11,64 GB,8000,Davao City,12,77,Good,No repairs,0
+demo-11-64-009,iPhone 11,64 GB,9800,Antipolo,72,87,Good,No repairs,0
+demo-11-64-010,iPhone 11,64 GB,6300,Quezon City,3,71,Fair,No repairs,0
+demo-11-64-011,iPhone 11,64 GB,7099,Quezon City,17,70,Excellent,Screen replaced,0
+demo-11-64-012,iPhone 11,64 GB,7700,Taguig,68,76,Good,No repairs,0
+demo-11-64-013,iPhone 11,64 GB,7500,Bacoor,23,92,Good,No repairs,0
+demo-11-64-014,iPhone 11,64 GB,7700,Caloocan,90,70,Fair,No repairs,0
+demo-11-64-015,iPhone 11,64 GB,10000,Baguio,9,,Good,No repairs,0
+demo-11-64-016,iPhone 11,64 GB,9600,Iloilo City,13,93,Excellent,,0
+demo-11-64-017,iPhone 11,64 GB,9200,Cebu City,74,96,Fair,,0
+demo-11-64-018,iPhone 11,64 GB,8200,Mandaluyong,14,90,Fair,No repairs,0
+demo-11-64-019,iPhone 11,64 GB,8900,Makati,35,,Excellent,,0
+demo-11-64-020,iPhone 11,64 GB,9699,Antipolo,17,89,Good,Other repair,0
+demo-11-64-021,iPhone 11,64 GB,9999,Caloocan,61,,Good,No repairs,0
+demo-11-64-022,iPhone 11,64 GB,8499,Quezon City,11,82,Excellent,Screen replaced,0
+demo-11-64-023,iPhone 11,64 GB,7100,Parañaque,1,72,Fair,No repairs,0
+demo-11-64-024,iPhone 11,64 GB,8600,Pasig,139,72,Good,,0
+demo-11-64-025,iPhone 11,64 GB,9700,Antipolo,19,84,Good,No repairs,0
+demo-11-64-026,iPhone 11,64 GB,7400,Manila,34,93,Good,No repairs,0
+demo-11-64-027,iPhone 11,64 GB,8000,Manila,13,82,,No repairs,0
+demo-11-64-028,iPhone 11,64 GB,7200,Pasig,30,85,Fair,,0
+demo-11-64-029,iPhone 11,64 GB,8200,Davao City,68,78,Fair,No repairs,0
+demo-11-64-030,iPhone 11,64 GB,7200,Santa Rosa,8,,Fair,,0
+demo-11-64-031,iPhone 11,64 GB,5100,Mandaue,0,,Fair,Battery replaced,1
+demo-11-64-032,iPhone 11,64 GB,9000,Manila,34,,Excellent,No repairs,0
+demo-11-64-033,iPhone 11,64 GB,9500,Cagayan de Oro,0,89,Excellent,No repairs,0
+demo-11-64-034,iPhone 11,64 GB,10799,Quezon City,21,,,Battery replaced,0
+demo-11-64-035,iPhone 11,64 GB,7100,Quezon City,9,71,Good,,0
+demo-11-64-036,iPhone 11,64 GB,5700,Mandaluyong,42,81,Fair,,0
+demo-11-64-037,iPhone 11,64 GB,9690,Baguio,2,82,Good,,0
+demo-11-64-038,iPhone 11,64 GB,8299,Quezon City,14,88,Good,No repairs,0
+demo-11-64-039,iPhone 11,64 GB,8600,Antipolo,22,93,Good,No repairs,0
+demo-11-64-040,iPhone 11,64 GB,7600,Mandaluyong,51,69,Good,No repairs,0
+demo-11-64-041,iPhone 11,64 GB,9100,Pasig,165,87,Fair,No repairs,0
+demo-11-64-042,iPhone 11,64 GB,9600,Quezon City,0,88,Excellent,No repairs,0
+demo-11-64-043,iPhone 11,64 GB,8690,Cagayan de Oro,178,84,Good,No repairs,0
+demo-11-64-044,iPhone 11,64 GB,9500,Bacolod,6,98,Good,,0
+demo-11-64-045,iPhone 11,64 GB,10400,Pasig,75,95,Good,Battery replaced,0
+demo-11-64-046,iPhone 11,64 GB,6800,Parañaque,106,90,Fair,No repairs,1
+demo-11-128-001,iPhone 11,128 GB,9499,Taguig,164,85,Fair,No repairs,0
+demo-11-128-002,iPhone 11,128 GB,8300,Caloocan,54,87,Good,No repairs,0
+demo-11-128-003,iPhone 11,128 GB,8000,Parañaque,170,73,Fair,,0
+demo-11-128-004,iPhone 11,128 GB,11100,Antipolo,31,,Excellent,,0
+demo-11-128-005,iPhone 11,128 GB,10700,Baguio,52,97,Fair,Battery replaced,0
+demo-11-128-006,iPhone 11,128 GB,8200,Angeles,73,80,Good,Screen replaced,0
+demo-11-128-007,iPhone 11,128 GB,7900,Las Piñas,56,69,Good,,0
+demo-11-128-008,iPhone 11,128 GB,12100,Manila,23,,,,0
+demo-11-128-009,iPhone 11,128 GB,10400,San Juan,134,79,Excellent,,0
+demo-11-128-010,iPhone 11,128 GB,10990,Parañaque,93,71,Good,No repairs,0
+demo-11-128-011,iPhone 11,128 GB,8300,Baguio,27,74,Fair,Other repair,0
+demo-11-128-012,iPhone 11,128 GB,11200,Bacoor,83,83,Good,No repairs,0
+demo-11-128-013,iPhone 11,128 GB,9000,Quezon City,25,70,Excellent,,0
+demo-11-128-014,iPhone 11,128 GB,8400,Mandaue,86,64,Good,,0
+demo-11-128-015,iPhone 11,128 GB,9000,Quezon City,66,,Good,No repairs,0
+demo-11-128-016,iPhone 11,128 GB,7900,Taguig,19,67,Fair,No repairs,0
+demo-11-128-017,iPhone 11,128 GB,10300,Quezon City,78,83,Good,No repairs,0
+demo-11-128-018,iPhone 11,128 GB,8000,Antipolo,27,65,Fair,No repairs,0
+demo-11-128-019,iPhone 11,128 GB,11399,Quezon City,35,89,Good,,0
+demo-11-128-020,iPhone 11,128 GB,11050,Bacolod,95,85,Good,No repairs,0
+demo-11-128-021,iPhone 11,128 GB,10100,Quezon City,7,94,Good,,0
+demo-11-128-022,iPhone 11,128 GB,10700,Parañaque,18,80,Excellent,No repairs,0
+demo-11-128-023,iPhone 11,128 GB,11500,Pasig,2,77,Excellent,No repairs,0
+demo-11-128-024,iPhone 11,128 GB,8400,Taguig,19,94,Good,No repairs,1
+demo-11-128-025,iPhone 11,128 GB,8599,Quezon City,12,78,,,0
+demo-11-128-026,iPhone 11,128 GB,8500,Parañaque,13,78,Good,No repairs,0
+demo-11-128-027,iPhone 11,128 GB,8600,Bacoor,110,73,Fair,No repairs,0
+demo-11-128-028,iPhone 11,128 GB,9600,Las Piñas,7,96,Excellent,Battery replaced,0
+demo-11-128-029,iPhone 11,128 GB,8400,Quezon City,72,,Excellent,,0
+demo-11-128-030,iPhone 11,128 GB,9700,Cagayan de Oro,54,88,Fair,No repairs,0
+demo-11-128-031,iPhone 11,128 GB,9200,Davao City,12,,Good,,0
+demo-11-128-032,iPhone 11,128 GB,9300,Parañaque,0,75,Good,No repairs,0
+demo-11-128-033,iPhone 11,128 GB,10400,San Juan,49,97,Excellent,,0
+demo-11-128-034,iPhone 11,128 GB,11100,Taguig,81,100,Fair,Battery replaced,0
+demo-11-128-035,iPhone 11,128 GB,7900,Taguig,65,88,Excellent,No repairs,1
+demo-11-128-036,iPhone 11,128 GB,7099,Manila,41,65,Fair,No repairs,0
+demo-11-128-037,iPhone 11,128 GB,9500,San Juan,0,86,Excellent,,0
+demo-11-128-038,iPhone 11,128 GB,8700,Makati,0,72,Good,Screen replaced,0
+demo-11-128-039,iPhone 11,128 GB,8700,Pasig,31,71,Fair,No repairs,0
+demo-11-128-040,iPhone 11,128 GB,7000,Pasig,12,82,Good,No repairs,1
+demo-11-256-001,iPhone 11,256 GB,10199,Las Piñas,12,89,Good,,0
+demo-11-256-002,iPhone 11,256 GB,12200,Quezon City,69,97,Excellent,Battery replaced,0
+demo-11-256-003,iPhone 11,256 GB,8890,San Juan,40,73,,,0
+demo-11-256-004,iPhone 11,256 GB,10099,Santa Rosa,49,,Excellent,No repairs,1
+demo-11-256-005,iPhone 11,256 GB,9600,Quezon City,74,86,Good,No repairs,0
+demo-11-256-006,iPhone 11,256 GB,11400,Mandaue,47,100,Fair,,0
+demo-11-256-007,iPhone 11,256 GB,15399,Angeles,167,100,Excellent,Battery replaced,0
+demo-11-256-008,iPhone 11,256 GB,9800,Baguio,23,72,Good,,0
+demo-11-256-009,iPhone 11,256 GB,11500,Pasig,19,96,Good,Battery replaced,0
+demo-11-256-010,iPhone 11,256 GB,11500,Manila,61,91,Good,,0
+demo-11-256-011,iPhone 11,256 GB,11900,Makati,3,99,Good,Battery replaced,0
+demo-11-256-012,iPhone 11,256 GB,13200,Antipolo,5,97,Good,Battery replaced,0
+demo-11-256-013,iPhone 11,256 GB,12000,Manila,56,95,Good,,0
+demo-11-256-014,iPhone 11,256 GB,9600,Pasig,32,,Good,No repairs,0
+demo-11-256-015,iPhone 11,256 GB,11350,Mandaluyong,72,,Good,No repairs,0
+demo-11-256-016,iPhone 11,256 GB,10600,Caloocan,2,,Good,,0
+demo-11-256-017,iPhone 11,256 GB,11190,Caloocan,152,71,Excellent,No repairs,0
+demo-11-256-018,iPhone 11,256 GB,12600,Baguio,15,82,Good,No repairs,0
+demo-11-256-019,iPhone 11,256 GB,10799,Cebu City,0,92,Good,No repairs,0
+demo-11-256-020,iPhone 11,256 GB,9700,Antipolo,133,99,Fair,Battery replaced,1
+demo-11-256-021,iPhone 11,256 GB,10400,Manila,12,96,Excellent,Battery replaced,0
+demo-12-64-001,iPhone 12,64 GB,13300,Quezon City,24,97,Good,Battery replaced,0
+demo-12-64-002,iPhone 12,64 GB,13099,Parañaque,17,,Good,No repairs,0
+demo-12-64-003,iPhone 12,64 GB,9700,Taguig,11,100,Good,Battery replaced,0
+demo-12-64-004,iPhone 12,64 GB,11700,Iloilo City,6,79,Good,,0
+demo-12-64-005,iPhone 12,64 GB,11200,Mandaluyong,30,79,Good,,0
+demo-12-64-006,iPhone 12,64 GB,11900,Quezon City,7,79,Good,,0
+demo-12-64-007,iPhone 12,64 GB,13300,Manila,84,77,Excellent,No repairs,0
+demo-12-64-008,iPhone 12,64 GB,10100,Makati,156,,Good,,0
+demo-12-64-009,iPhone 12,64 GB,11900,Manila,158,94,Excellent,No repairs,0
+demo-12-64-010,iPhone 12,64 GB,9500,Santa Rosa,9,74,Good,No repairs,0
+demo-12-64-011,iPhone 12,64 GB,9100,Mandaue,8,,Fair,No repairs,0
+demo-12-64-012,iPhone 12,64 GB,11200,Parañaque,18,92,,No repairs,0
+demo-12-64-013,iPhone 12,64 GB,11900,Makati,66,94,Good,Battery replaced,0
+demo-12-64-014,iPhone 12,64 GB,11000,Mandaluyong,87,84,Good,No repairs,0
+demo-12-64-015,iPhone 12,64 GB,9400,Pasig,13,82,,,0
+demo-12-64-016,iPhone 12,64 GB,9799,Quezon City,4,86,Good,No repairs,0
+demo-12-64-017,iPhone 12,64 GB,10150,Bacoor,23,78,Excellent,No repairs,0
+demo-12-64-018,iPhone 12,64 GB,8800,Caloocan,17,75,Excellent,,0
+demo-12-64-019,iPhone 12,64 GB,9000,Angeles,59,81,Good,No repairs,0
+demo-12-64-020,iPhone 12,64 GB,11400,Makati,23,,Good,No repairs,0
+demo-12-64-021,iPhone 12,64 GB,13000,Pasig,2,89,Good,,0
+demo-12-64-022,iPhone 12,64 GB,9200,Baguio,30,79,Fair,,0
+demo-12-64-023,iPhone 12,64 GB,13200,Manila,28,88,Good,No repairs,0
+demo-12-64-024,iPhone 12,64 GB,9100,San Juan,24,77,Good,No repairs,0
+demo-12-64-025,iPhone 12,64 GB,6200,Parañaque,41,77,Good,No repairs,1
+demo-12-64-026,iPhone 12,64 GB,13900,Pasig,19,96,Good,Battery replaced,0
+demo-12-64-027,iPhone 12,64 GB,11700,Mandaue,40,88,Good,No repairs,0
+demo-12-64-028,iPhone 12,64 GB,8300,San Juan,71,80,Fair,,0
+demo-12-64-029,iPhone 12,64 GB,9299,Bacolod,72,,Good,,0
+demo-12-64-030,iPhone 12,64 GB,6500,Baguio,6,97,Fair,Battery replaced,1
+demo-12-64-031,iPhone 12,64 GB,11099,Makati,65,81,Excellent,No repairs,0
+demo-12-64-032,iPhone 12,64 GB,10200,Mandaluyong,6,79,Good,No repairs,0
+demo-12-64-033,iPhone 12,64 GB,10300,Makati,6,69,Good,No repairs,0
+demo-12-64-034,iPhone 12,64 GB,11600,Bacoor,94,,Good,No repairs,0
+demo-12-64-035,iPhone 12,64 GB,13300,Pasig,160,82,Excellent,No repairs,0
+demo-12-64-036,iPhone 12,64 GB,9700,San Juan,7,66,Fair,No repairs,0
+demo-12-64-037,iPhone 12,64 GB,10300,Mandaue,38,91,Fair,,0
+demo-12-64-038,iPhone 12,64 GB,9400,Manila,35,,Good,No repairs,0
+demo-12-64-039,iPhone 12,64 GB,12500,Manila,173,97,Excellent,Battery replaced,0
+demo-12-64-040,iPhone 12,64 GB,11100,Iloilo City,27,79,Good,No repairs,0
+demo-12-64-041,iPhone 12,64 GB,10500,Bacolod,152,71,Good,No repairs,0
+demo-12-64-042,iPhone 12,64 GB,10100,Quezon City,56,80,Good,,0
+demo-12-128-001,iPhone 12,128 GB,12100,San Juan,4,,Good,,0
+demo-12-128-002,iPhone 12,128 GB,9500,Caloocan,45,83,Good,,0
+demo-12-128-003,iPhone 12,128 GB,10400,Pasig,0,83,Good,No repairs,0
+demo-12-128-004,iPhone 12,128 GB,10800,Mandaluyong,76,79,Excellent,,0
+demo-12-128-005,iPhone 12,128 GB,15199,Quezon City,34,92,Good,No repairs,0
+demo-12-128-006,iPhone 12,128 GB,11800,Antipolo,13,65,Good,No repairs,0
+demo-12-128-007,iPhone 12,128 GB,12200,Baguio,8,91,Good,No repairs,0
+demo-12-128-008,iPhone 12,128 GB,12300,Caloocan,23,96,Good,Battery replaced,0
+demo-12-128-009,iPhone 12,128 GB,10000,Manila,6,76,,Other repair,0
+demo-12-128-010,iPhone 12,128 GB,13200,Quezon City,43,76,Good,No repairs,0
+demo-12-128-011,iPhone 12,128 GB,11900,Parañaque,5,87,Fair,,0
+demo-12-128-012,iPhone 12,128 GB,12700,Bacoor,8,,Good,No repairs,0
+demo-12-128-013,iPhone 12,128 GB,9900,Santa Rosa,48,80,Good,Screen replaced,0
+demo-12-128-014,iPhone 12,128 GB,10200,San Juan,24,69,Fair,No repairs,0
+demo-12-128-015,iPhone 12,128 GB,13200,Davao City,1,76,Good,No repairs,0
+demo-12-128-016,iPhone 12,128 GB,17299,Makati,16,98,Excellent,No repairs,0
+demo-12-128-017,iPhone 12,128 GB,12900,Bacoor,6,75,Good,No repairs,0
+demo-12-128-018,iPhone 12,128 GB,13400,Quezon City,35,77,Good,No repairs,0
+demo-12-128-019,iPhone 12,128 GB,15700,Quezon City,70,91,Excellent,No repairs,0
+demo-12-128-020,iPhone 12,128 GB,13300,Cagayan de Oro,92,85,Excellent,No repairs,0
+demo-12-128-021,iPhone 12,128 GB,8400,Mandaluyong,20,,Fair,Screen replaced,0
+demo-12-128-022,iPhone 12,128 GB,13800,Antipolo,0,94,Good,No repairs,0
+demo-12-128-023,iPhone 12,128 GB,12500,Quezon City,179,,,No repairs,0
+demo-12-128-024,iPhone 12,128 GB,9900,Quezon City,59,98,Fair,Screen replaced,0
+demo-12-128-025,iPhone 12,128 GB,12500,Taguig,24,78,Good,No repairs,0
+demo-12-128-026,iPhone 12,128 GB,9500,Pasig,1,,Fair,No repairs,0
+demo-12-128-027,iPhone 12,128 GB,14000,Santa Rosa,1,,Good,No repairs,0
+demo-12-128-028,iPhone 12,128 GB,12500,Quezon City,17,86,Fair,No repairs,0
+demo-12-128-029,iPhone 12,128 GB,12800,Davao City,64,67,Good,No repairs,0
+demo-12-128-030,iPhone 12,128 GB,12600,Antipolo,34,76,Good,No repairs,0
+demo-12-128-031,iPhone 12,128 GB,11900,Quezon City,5,81,Good,No repairs,0
+demo-12-128-032,iPhone 12,128 GB,15600,Quezon City,6,94,Excellent,,0
+demo-12-128-033,iPhone 12,128 GB,9900,Quezon City,9,63,Good,,0
+demo-12-128-034,iPhone 12,128 GB,13400,Makati,24,,Good,Screen replaced,0
+demo-12-128-035,iPhone 12,128 GB,11400,Mandaluyong,49,96,Excellent,Battery replaced,0
+demo-12-128-036,iPhone 12,128 GB,11900,Pasig,87,,Fair,No repairs,0
+demo-12-128-037,iPhone 12,128 GB,11600,Baguio,55,83,Good,,0
+demo-12-128-038,iPhone 12,128 GB,14300,Cebu City,1,100,Good,,0
+demo-12-128-039,iPhone 12,128 GB,10400,Baguio,7,,Excellent,,0
+demo-12-128-040,iPhone 12,128 GB,11500,San Juan,43,85,Excellent,,0
+demo-12-128-041,iPhone 12,128 GB,10999,Bacoor,31,92,Good,Screen replaced,0
+demo-12-128-042,iPhone 12,128 GB,13400,Manila,154,99,Excellent,,0
+demo-12-128-043,iPhone 12,128 GB,14000,Mandaluyong,55,98,Excellent,Battery replaced,0
+demo-12-128-044,iPhone 12,128 GB,13499,Cebu City,8,98,Good,No repairs,0
+demo-12-128-045,iPhone 12,128 GB,12900,Manila,45,74,Excellent,No repairs,0
+demo-12-128-046,iPhone 12,128 GB,14100,Bacoor,0,88,Excellent,,0
+demo-12-128-047,iPhone 12,128 GB,6200,Bacoor,108,64,Good,,1
+demo-12-128-048,iPhone 12,128 GB,14400,Parañaque,15,,Good,,0
+demo-12-128-049,iPhone 12,128 GB,13500,Quezon City,66,86,Good,No repairs,0
+demo-12-128-050,iPhone 12,128 GB,12200,Manila,3,72,Fair,No repairs,0
+demo-12-128-051,iPhone 12,128 GB,11400,Antipolo,31,82,Excellent,Screen replaced,0
+demo-12-128-052,iPhone 12,128 GB,13300,Makati,178,84,Good,No repairs,0
+demo-12-256-001,iPhone 12,256 GB,11200,Makati,177,74,,,0
+demo-12-256-002,iPhone 12,256 GB,16500,Iloilo City,9,88,Fair,,0
+demo-12-256-003,iPhone 12,256 GB,12400,Las Piñas,42,,Good,No repairs,0
+demo-12-256-004,iPhone 12,256 GB,13300,Manila,74,86,Good,,0
+demo-12-256-005,iPhone 12,256 GB,13300,Manila,34,77,Good,No repairs,0
+demo-12-256-006,iPhone 12,256 GB,14600,Mandaluyong,44,98,Good,No repairs,0
+demo-12-256-007,iPhone 12,256 GB,14200,Angeles,37,,Excellent,,0
+demo-12-256-008,iPhone 12,256 GB,11900,Quezon City,77,72,Fair,No repairs,0
+demo-12-256-009,iPhone 12,256 GB,13699,Davao City,7,82,Good,,0
+demo-12-256-010,iPhone 12,256 GB,12950,Santa Rosa,57,86,Excellent,No repairs,0
+demo-12-256-011,iPhone 12,256 GB,15990,Mandaluyong,37,,Good,,0
+demo-12-256-012,iPhone 12,256 GB,13700,Caloocan,50,97,Fair,Battery replaced,0
+demo-12-256-013,iPhone 12,256 GB,14600,Angeles,74,78,Good,Screen replaced,0
+demo-12-256-014,iPhone 12,256 GB,16090,Mandaluyong,68,,Good,Battery replaced,0
+demo-12-256-015,iPhone 12,256 GB,12900,Angeles,40,64,,,0
+demo-12-256-016,iPhone 12,256 GB,16100,Baguio,16,89,Good,Screen replaced,0
+demo-12-256-017,iPhone 12,256 GB,17600,Cebu City,20,96,Excellent,Battery replaced,0
+demo-12-256-018,iPhone 12,256 GB,13500,Manila,68,81,Good,No repairs,0
+demo-12-256-019,iPhone 12,256 GB,13700,Bacoor,85,84,Good,No repairs,0
+demo-12-256-020,iPhone 12,256 GB,18100,Parañaque,0,85,Good,No repairs,0
+demo-12-256-021,iPhone 12,256 GB,16800,Quezon City,2,89,Fair,,0
+demo-12-256-022,iPhone 12,256 GB,14100,Cebu City,75,79,Good,,0
+demo-12-256-023,iPhone 12,256 GB,12300,Quezon City,33,80,Good,Screen replaced,0
+demo-12-256-024,iPhone 12,256 GB,12600,Davao City,125,100,Fair,Battery replaced,1
+demo-12-256-025,iPhone 12,256 GB,9600,Santa Rosa,80,,Fair,Screen replaced,0
+demo-12-256-026,iPhone 12,256 GB,8800,Pasig,130,79,Good,No repairs,1
+demo-12-256-027,iPhone 12,256 GB,11700,Taguig,81,94,Fair,,0
+demo-12-256-028,iPhone 12,256 GB,14900,Cebu City,76,93,Good,Battery replaced,0
+demo-12-256-029,iPhone 12,256 GB,14500,Cagayan de Oro,3,76,Good,No repairs,0
+demo-12-256-030,iPhone 12,256 GB,17300,Quezon City,38,90,Excellent,No repairs,0
+demo-13-128-001,iPhone 13,128 GB,18200,Makati,1,91,Good,No repairs,0
+demo-13-128-002,iPhone 13,128 GB,16900,Quezon City,9,98,,No repairs,0
+demo-13-128-003,iPhone 13,128 GB,16300,Quezon City,9,,Good,Battery replaced,0
+demo-13-128-004,iPhone 13,128 GB,14000,Bacoor,41,78,Good,No repairs,0
+demo-13-128-005,iPhone 13,128 GB,16600,Parañaque,1,74,Good,,0
+demo-13-128-006,iPhone 13,128 GB,17200,Quezon City,18,98,Good,,0
+demo-13-128-007,iPhone 13,128 GB,17300,Bacoor,89,82,Good,No repairs,0
+demo-13-128-008,iPhone 13,128 GB,13299,Santa Rosa,3,87,Fair,No repairs,0
+demo-13-128-009,iPhone 13,128 GB,15400,San Juan,59,83,Good,No repairs,0
+demo-13-128-010,iPhone 13,128 GB,14900,Quezon City,12,91,Good,No repairs,0
+demo-13-128-011,iPhone 13,128 GB,18000,Davao City,14,98,Excellent,,0
+demo-13-128-012,iPhone 13,128 GB,14800,Antipolo,8,98,Good,Battery replaced,0
+demo-13-128-013,iPhone 13,128 GB,13400,Pasig,62,,Good,Screen replaced,0
+demo-13-128-014,iPhone 13,128 GB,16000,Baguio,158,79,Good,No repairs,0
+demo-13-128-015,iPhone 13,128 GB,11500,Parañaque,21,,Good,No repairs,0
+demo-13-128-016,iPhone 13,128 GB,16500,Bacoor,1,89,Good,No repairs,0
+demo-13-128-017,iPhone 13,128 GB,13500,Makati,56,82,Excellent,No repairs,0
+demo-13-128-018,iPhone 13,128 GB,16590,Mandaluyong,45,75,Good,No repairs,0
+demo-13-128-019,iPhone 13,128 GB,14000,Manila,55,99,Excellent,,0
+demo-13-128-020,iPhone 13,128 GB,8900,Manila,48,76,Good,No repairs,1
+demo-13-128-021,iPhone 13,128 GB,17000,Santa Rosa,37,,Good,No repairs,0
+demo-13-128-022,iPhone 13,128 GB,13300,Mandaue,80,82,Good,,0
+demo-13-128-023,iPhone 13,128 GB,16100,Manila,0,90,Excellent,No repairs,0
+demo-13-128-024,iPhone 13,128 GB,12600,Cagayan de Oro,22,88,Fair,Screen replaced,0
+demo-13-128-025,iPhone 13,128 GB,19100,Makati,72,85,Excellent,No repairs,0
+demo-13-128-026,iPhone 13,128 GB,14900,Quezon City,1,87,Fair,Other repair,0
+demo-13-128-027,iPhone 13,128 GB,15200,Parañaque,59,80,Good,,0
+demo-13-128-028,iPhone 13,128 GB,15800,Quezon City,179,88,Good,No repairs,0
+demo-13-128-029,iPhone 13,128 GB,16700,Iloilo City,39,79,Excellent,No repairs,0
+demo-13-128-030,iPhone 13,128 GB,16100,Quezon City,13,,Fair,No repairs,0
+demo-13-128-031,iPhone 13,128 GB,11200,Angeles,10,76,Good,No repairs,0
+demo-13-128-032,iPhone 13,128 GB,11700,Makati,5,90,Fair,,0
+demo-13-128-033,iPhone 13,128 GB,20599,Manila,57,98,Excellent,No repairs,0
+demo-13-128-034,iPhone 13,128 GB,15000,Quezon City,3,98,,,1
+demo-13-128-035,iPhone 13,128 GB,13100,Pasig,12,79,Fair,Screen replaced,0
+demo-13-128-036,iPhone 13,128 GB,16990,Davao City,87,81,Excellent,,0
+demo-13-128-037,iPhone 13,128 GB,17800,Pasig,4,93,Good,No repairs,0
+demo-13-128-038,iPhone 13,128 GB,16400,Angeles,7,98,Excellent,,0
+demo-13-128-039,iPhone 13,128 GB,17590,Bacolod,20,,Good,Battery replaced,0
+demo-13-128-040,iPhone 13,128 GB,17300,Baguio,33,97,Excellent,No repairs,0
+demo-13-128-041,iPhone 13,128 GB,14099,Taguig,91,82,Good,Screen replaced,0
+demo-13-128-042,iPhone 13,128 GB,15800,Bacolod,21,90,,,0
+demo-13-128-043,iPhone 13,128 GB,16750,Las Piñas,11,90,Excellent,No repairs,0
+demo-13-128-044,iPhone 13,128 GB,18800,Bacolod,27,93,Excellent,No repairs,0
+demo-13-128-045,iPhone 13,128 GB,17200,Manila,119,100,Good,Battery replaced,0
+demo-13-128-046,iPhone 13,128 GB,16700,Antipolo,150,96,Excellent,Battery replaced,0
+demo-13-128-047,iPhone 13,128 GB,17500,Makati,16,85,Good,No repairs,0
+demo-13-128-048,iPhone 13,128 GB,16799,Quezon City,48,80,Good,No repairs,0
+demo-13-128-049,iPhone 13,128 GB,13290,Taguig,10,78,Good,No repairs,0
+demo-13-128-050,iPhone 13,128 GB,14600,Taguig,19,74,Fair,No repairs,0
+demo-13-128-051,iPhone 13,128 GB,14900,Las Piñas,18,96,Good,No repairs,0
+demo-13-128-052,iPhone 13,128 GB,13800,Quezon City,8,,Good,Screen replaced,0
+demo-13-128-053,iPhone 13,128 GB,18299,Cebu City,4,,Excellent,No repairs,0
+demo-13-128-054,iPhone 13,128 GB,13200,Quezon City,46,88,Good,,0
+demo-13-128-055,iPhone 13,128 GB,12800,Quezon City,3,86,Good,Screen replaced,0
+demo-13-128-056,iPhone 13,128 GB,17900,Pasig,14,98,Good,No repairs,0
+demo-13-128-057,iPhone 13,128 GB,15200,Manila,154,94,Good,No repairs,0
+demo-13-128-058,iPhone 13,128 GB,13900,Santa Rosa,59,92,Good,,0
+demo-13-128-059,iPhone 13,128 GB,11500,Las Piñas,2,78,Good,Other repair,0
+demo-13-128-060,iPhone 13,128 GB,15800,Angeles,74,,Excellent,No repairs,0
+demo-13-128-061,iPhone 13,128 GB,17500,Quezon City,5,100,Fair,Battery replaced,0
+demo-13-128-062,iPhone 13,128 GB,17400,Iloilo City,102,97,Good,Battery replaced,0
+demo-13-128-063,iPhone 13,128 GB,15600,Quezon City,25,80,Good,,0
+demo-13-128-064,iPhone 13,128 GB,17000,Iloilo City,36,97,Good,,0
+demo-13-128-065,iPhone 13,128 GB,15500,Taguig,0,76,Excellent,No repairs,0
+demo-13-128-066,iPhone 13,128 GB,17900,Bacoor,59,99,Good,Battery replaced,0
+demo-13-128-067,iPhone 13,128 GB,12599,Makati,30,95,Good,Other repair,0
+demo-13-128-068,iPhone 13,128 GB,17100,Parañaque,35,87,Good,,0
+demo-13-128-069,iPhone 13,128 GB,16300,Quezon City,10,82,Good,No repairs,0
+demo-13-128-070,iPhone 13,128 GB,15100,Bacoor,33,,Excellent,,0
+demo-13-256-001,iPhone 13,256 GB,19600,Mandaue,20,86,Good,,0
+demo-13-256-002,iPhone 13,256 GB,18400,Caloocan,0,85,Excellent,No repairs,0
+demo-13-256-003,iPhone 13,256 GB,20300,Cagayan de Oro,87,,Good,No repairs,0
+demo-13-256-004,iPhone 13,256 GB,14500,Parañaque,1,92,Good,,0
+demo-13-256-005,iPhone 13,256 GB,15200,Mandaue,35,96,Good,Battery replaced,0
+demo-13-256-006,iPhone 13,256 GB,14800,Manila,5,,Good,Battery replaced,0
+demo-13-256-007,iPhone 13,256 GB,15600,Taguig,4,75,Excellent,,0
+demo-13-256-008,iPhone 13,256 GB,16100,San Juan,17,,Fair,No repairs,0
+demo-13-256-009,iPhone 13,256 GB,18400,Quezon City,12,81,,No repairs,0
+demo-13-256-010,iPhone 13,256 GB,13200,Quezon City,6,73,Good,No repairs,0
+demo-13-256-011,iPhone 13,256 GB,18400,Taguig,0,98,,,0
+demo-13-256-012,iPhone 13,256 GB,19599,Santa Rosa,54,93,Good,,0
+demo-13-256-013,iPhone 13,256 GB,18400,San Juan,24,75,Good,,0
+demo-13-256-014,iPhone 13,256 GB,16800,Mandaue,23,76,Good,No repairs,0
+demo-13-256-015,iPhone 13,256 GB,17900,Iloilo City,44,100,Good,Battery replaced,0
+demo-13-256-016,iPhone 13,256 GB,18400,Antipolo,86,95,Excellent,,0
+demo-13-256-017,iPhone 13,256 GB,15300,Mandaue,78,,Fair,No repairs,0
+demo-13-256-018,iPhone 13,256 GB,14300,Quezon City,115,,Fair,No repairs,0
+demo-13-256-019,iPhone 13,256 GB,16800,Manila,1,94,Fair,,0
+demo-13-256-020,iPhone 13,256 GB,13800,Antipolo,10,82,Fair,Screen replaced,0
+demo-13-256-021,iPhone 13,256 GB,15300,Taguig,39,,Good,,0
+demo-13-256-022,iPhone 13,256 GB,15400,Mandaue,27,91,Fair,,0
+demo-13-256-023,iPhone 13,256 GB,19490,Pasig,48,79,Excellent,No repairs,0
+demo-13-256-024,iPhone 13,256 GB,17400,Quezon City,20,100,,,0
+demo-13-256-025,iPhone 13,256 GB,19200,Quezon City,70,87,Fair,No repairs,0
+demo-13-256-026,iPhone 13,256 GB,20700,Antipolo,23,98,Excellent,No repairs,0
+demo-13-256-027,iPhone 13,256 GB,21000,Bacoor,19,100,Excellent,,0
+demo-13-256-028,iPhone 13,256 GB,11900,Quezon City,157,70,Fair,Screen replaced,0
+demo-13-256-029,iPhone 13,256 GB,15400,Pasig,77,90,Excellent,,0
+demo-13-256-030,iPhone 13,256 GB,15000,Quezon City,1,79,Good,No repairs,0
+demo-13-256-031,iPhone 13,256 GB,19400,Baguio,177,97,Good,No repairs,0
+demo-13-256-032,iPhone 13,256 GB,13600,Bacolod,12,82,Good,No repairs,0
+demo-13-256-033,iPhone 13,256 GB,17600,Quezon City,10,86,Good,No repairs,0
+demo-13-256-034,iPhone 13,256 GB,19100,Baguio,15,91,Good,No repairs,0
+demo-13-256-035,iPhone 13,256 GB,16900,Makati,38,90,Fair,No repairs,0
+demo-13-256-036,iPhone 13,256 GB,18300,Taguig,19,91,Good,No repairs,0
+demo-13-256-037,iPhone 13,256 GB,16800,Baguio,75,92,Good,,0
+demo-13-256-038,iPhone 13,256 GB,17300,San Juan,50,92,Good,Screen replaced,0
+demo-13-256-039,iPhone 13,256 GB,14500,Las Piñas,12,98,Fair,No repairs,0
+demo-13-256-040,iPhone 13,256 GB,12500,Quezon City,51,73,,No repairs,0
+demo-13-256-041,iPhone 13,256 GB,18100,Mandaluyong,90,92,Good,No repairs,0
+demo-13-256-042,iPhone 13,256 GB,11500,Cebu City,82,,Fair,No repairs,1
+demo-13-256-043,iPhone 13,256 GB,18100,Mandaue,23,81,Good,No repairs,0
+demo-13-256-044,iPhone 13,256 GB,17999,Taguig,3,90,Good,,0
+demo-13-256-045,iPhone 13,256 GB,10700,Quezon City,111,97,Fair,Screen replaced,1
+demo-13-256-046,iPhone 13,256 GB,21600,Manila,66,,Good,,0
+demo-13-256-047,iPhone 13,256 GB,17500,Pasig,31,81,Good,No repairs,0
+demo-13-256-048,iPhone 13,256 GB,12800,Taguig,21,83,Good,Screen replaced,0
+demo-13-256-049,iPhone 13,256 GB,21000,Makati,35,89,Good,No repairs,0
+demo-13-256-050,iPhone 13,256 GB,17300,Baguio,8,80,Good,No repairs,0
+demo-13-256-051,iPhone 13,256 GB,16800,Pasig,10,84,,,0
+demo-13-256-052,iPhone 13,256 GB,15900,Davao City,17,94,Fair,No repairs,0
+demo-13-256-053,iPhone 13,256 GB,14800,Caloocan,20,,Fair,No repairs,0
+demo-13-256-054,iPhone 13,256 GB,17600,Baguio,52,94,Good,No repairs,0
+demo-13-256-055,iPhone 13,256 GB,17000,Mandaluyong,30,95,Fair,No repairs,0
+demo-13-256-056,iPhone 13,256 GB,15000,Quezon City,11,75,Good,No repairs,0
+demo-13-256-057,iPhone 13,256 GB,15300,Cebu City,24,78,Good,,0
+demo-13-256-058,iPhone 13,256 GB,16000,Antipolo,7,76,Good,No repairs,0
+demo-13-256-059,iPhone 13,256 GB,15699,Iloilo City,35,79,Good,No repairs,0
+demo-13-256-060,iPhone 13,256 GB,16400,Makati,14,77,Good,No repairs,0
+demo-13-256-061,iPhone 13,256 GB,14200,Davao City,8,73,Fair,,0
+demo-13-256-062,iPhone 13,256 GB,17199,Mandaluyong,48,79,Excellent,No repairs,0
+demo-13-256-063,iPhone 13,256 GB,14900,Bacoor,31,75,Fair,No repairs,0
+demo-13-512-001,iPhone 13,512 GB,20500,Santa Rosa,0,98,Good,No repairs,0
+demo-13-512-002,iPhone 13,512 GB,17800,Angeles,89,,Fair,No repairs,0
+demo-13-512-003,iPhone 13,512 GB,21000,Las Piñas,166,98,Good,Battery replaced,0
+demo-13-512-004,iPhone 13,512 GB,22600,Cebu City,2,100,Fair,Battery replaced,0
+demo-13-512-005,iPhone 13,512 GB,17800,Antipolo,40,84,Good,No repairs,0
+demo-13-512-006,iPhone 13,512 GB,20600,San Juan,73,,Good,No repairs,0
+demo-13-512-007,iPhone 13,512 GB,13100,Antipolo,28,85,Good,,1
+demo-13-512-008,iPhone 13,512 GB,20090,Cebu City,7,98,Good,No repairs,0
+demo-13-512-009,iPhone 13,512 GB,21400,Mandaue,89,92,Good,,0
+demo-13-512-010,iPhone 13,512 GB,17400,Caloocan,4,83,Good,Screen replaced,0
+demo-13-512-011,iPhone 13,512 GB,19800,Las Piñas,80,93,Good,No repairs,0
+demo-13-512-012,iPhone 13,512 GB,18600,Bacoor,5,82,Good,No repairs,0
+demo-13-512-013,iPhone 13,512 GB,25200,Bacolod,24,87,Excellent,No repairs,0
+demo-13-512-014,iPhone 13,512 GB,18400,Cagayan de Oro,1,70,,No repairs,0
+demo-13-512-015,iPhone 13,512 GB,14990,Parañaque,17,66,,No repairs,0
+demo-13-512-016,iPhone 13,512 GB,18900,Quezon City,31,83,Fair,No repairs,0
+demo-13-512-017,iPhone 13,512 GB,25900,Bacoor,57,91,Good,,0
+demo-13-512-018,iPhone 13,512 GB,15799,Pasig,71,96,Good,,1
+demo-13-512-019,iPhone 13,512 GB,20300,Caloocan,18,89,,No repairs,0
+demo-13-512-020,iPhone 13,512 GB,16500,Taguig,5,84,Good,No repairs,0
+demo-13-512-021,iPhone 13,512 GB,19199,Antipolo,4,86,,No repairs,0
+demo-13-512-022,iPhone 13,512 GB,15600,Parañaque,11,87,Good,,1
+demo-13-512-023,iPhone 13,512 GB,19900,Manila,67,76,Good,No repairs,0
+demo-13-512-024,iPhone 13,512 GB,19900,Caloocan,3,97,Excellent,No repairs,0
+demo-13-512-025,iPhone 13,512 GB,20700,Iloilo City,3,,Good,,0
+demo-13-512-026,iPhone 13,512 GB,23000,Santa Rosa,74,90,Excellent,Screen replaced,0
+demo-13-512-027,iPhone 13,512 GB,19100,Iloilo City,78,95,Fair,Battery replaced,0
+demo-13-512-028,iPhone 13,512 GB,15300,Makati,29,71,Fair,No repairs,0
+demo-13-512-029,iPhone 13,512 GB,21900,Manila,84,,Good,No repairs,0
+demo-13-512-030,iPhone 13,512 GB,19499,Quezon City,0,74,Good,No repairs,0
+demo-13-pro-128-001,iPhone 13 Pro,128 GB,17800,Makati,178,,Fair,No repairs,0
+demo-13-pro-128-002,iPhone 13 Pro,128 GB,17700,Pasig,11,76,Fair,No repairs,0
+demo-13-pro-128-003,iPhone 13 Pro,128 GB,18500,Parañaque,77,83,,,0
+demo-13-pro-128-004,iPhone 13 Pro,128 GB,20600,San Juan,8,93,Good,Battery replaced,0
+demo-13-pro-128-005,iPhone 13 Pro,128 GB,20000,Cebu City,12,98,Excellent,Screen replaced,0
+demo-13-pro-128-006,iPhone 13 Pro,128 GB,20000,Taguig,85,92,Good,No repairs,0
+demo-13-pro-128-007,iPhone 13 Pro,128 GB,20600,Cagayan de Oro,0,,Good,,0
+demo-13-pro-128-008,iPhone 13 Pro,128 GB,15000,San Juan,3,,,No repairs,0
+demo-13-pro-128-009,iPhone 13 Pro,128 GB,21000,Quezon City,89,91,,,0
+demo-13-pro-128-010,iPhone 13 Pro,128 GB,20300,Davao City,18,84,Good,,0
+demo-13-pro-128-011,iPhone 13 Pro,128 GB,18000,Quezon City,3,84,Good,No repairs,0
+demo-13-pro-128-012,iPhone 13 Pro,128 GB,17000,San Juan,18,,Fair,No repairs,0
+demo-13-pro-128-013,iPhone 13 Pro,128 GB,20300,Caloocan,19,97,Good,No repairs,0
+demo-13-pro-128-014,iPhone 13 Pro,128 GB,15400,Parañaque,64,83,Good,No repairs,0
+demo-13-pro-128-015,iPhone 13 Pro,128 GB,15300,Bacolod,47,76,Fair,No repairs,0
+demo-13-pro-128-016,iPhone 13 Pro,128 GB,20300,Davao City,20,96,Excellent,No repairs,0
+demo-13-pro-128-017,iPhone 13 Pro,128 GB,17290,Quezon City,83,74,Fair,No repairs,0
+demo-13-pro-128-018,iPhone 13 Pro,128 GB,14400,Pasig,6,74,Good,,0
+demo-13-pro-128-019,iPhone 13 Pro,128 GB,17900,Santa Rosa,28,88,,No repairs,0
+demo-13-pro-128-020,iPhone 13 Pro,128 GB,14700,Santa Rosa,63,96,Good,No repairs,1
+demo-13-pro-128-021,iPhone 13 Pro,128 GB,20900,Cebu City,6,79,Good,No repairs,0
+demo-13-pro-128-022,iPhone 13 Pro,128 GB,20700,Mandaue,61,96,Excellent,No repairs,0
+demo-13-pro-128-023,iPhone 13 Pro,128 GB,21400,Pasig,39,,Good,No repairs,0
+demo-13-pro-128-024,iPhone 13 Pro,128 GB,22100,Baguio,15,95,Excellent,Battery replaced,0
+demo-13-pro-128-025,iPhone 13 Pro,128 GB,17700,Quezon City,7,68,Good,No repairs,0
+demo-13-pro-128-026,iPhone 13 Pro,128 GB,19000,Parañaque,60,96,Good,,0
+demo-13-pro-128-027,iPhone 13 Pro,128 GB,17300,Las Piñas,56,79,Good,,0
+demo-13-pro-128-028,iPhone 13 Pro,128 GB,18400,Angeles,54,,Fair,No repairs,0
+demo-13-pro-128-029,iPhone 13 Pro,128 GB,17100,Manila,3,71,Good,No repairs,0
+demo-13-pro-128-030,iPhone 13 Pro,128 GB,20599,Caloocan,82,95,Fair,No repairs,0
+demo-13-pro-128-031,iPhone 13 Pro,128 GB,22700,Parañaque,46,97,Good,Battery replaced,0
+demo-13-pro-128-032,iPhone 13 Pro,128 GB,20100,Antipolo,3,92,Good,No repairs,0
+demo-13-pro-128-033,iPhone 13 Pro,128 GB,20500,Bacolod,61,98,Good,No repairs,0
+demo-13-pro-128-034,iPhone 13 Pro,128 GB,18400,Manila,4,,Excellent,No repairs,0
+demo-13-pro-128-035,iPhone 13 Pro,128 GB,17199,Pasig,35,79,,No repairs,0
+demo-13-pro-128-036,iPhone 13 Pro,128 GB,15700,San Juan,17,83,Fair,,1
+demo-13-pro-128-037,iPhone 13 Pro,128 GB,20399,Davao City,89,,Good,,0
+demo-13-pro-128-038,iPhone 13 Pro,128 GB,23490,Manila,39,92,Good,No repairs,0
+demo-13-pro-128-039,iPhone 13 Pro,128 GB,12699,Quezon City,38,78,Fair,,0
+demo-13-pro-128-040,iPhone 13 Pro,128 GB,15200,Mandaue,22,70,Fair,No repairs,0
+demo-13-pro-128-041,iPhone 13 Pro,128 GB,15900,Mandaue,45,,Fair,Screen replaced,0
+demo-13-pro-128-042,iPhone 13 Pro,128 GB,15000,Cagayan de Oro,69,74,Fair,,0
+demo-13-pro-128-043,iPhone 13 Pro,128 GB,14200,Pasig,56,,Good,No repairs,1
+demo-13-pro-128-044,iPhone 13 Pro,128 GB,17400,Manila,24,94,Fair,Battery replaced,0
+demo-13-pro-128-045,iPhone 13 Pro,128 GB,19100,Taguig,83,94,Good,No repairs,0
+demo-13-pro-128-046,iPhone 13 Pro,128 GB,19500,Cebu City,65,96,Excellent,No repairs,0
+demo-13-pro-128-047,iPhone 13 Pro,128 GB,10500,Quezon City,41,72,Good,No repairs,1
+demo-13-pro-128-048,iPhone 13 Pro,128 GB,19400,Davao City,136,,Good,No repairs,0
+demo-13-pro-256-001,iPhone 13 Pro,256 GB,23000,Makati,78,95,Fair,Battery replaced,0
+demo-13-pro-256-002,iPhone 13 Pro,256 GB,19600,Mandaue,81,,Fair,No repairs,0
+demo-13-pro-256-003,iPhone 13 Pro,256 GB,18800,Cebu City,89,75,Good,No repairs,0
+demo-13-pro-256-004,iPhone 13 Pro,256 GB,22700,Angeles,21,98,Fair,Battery replaced,0
+demo-13-pro-256-005,iPhone 13 Pro,256 GB,14900,Quezon City,70,87,Good,No repairs,1
+demo-13-pro-256-006,iPhone 13 Pro,256 GB,22900,Bacolod,1,,Good,No repairs,0
+demo-13-pro-256-007,iPhone 13 Pro,256 GB,25200,Santa Rosa,18,98,Excellent,,0
+demo-13-pro-256-008,iPhone 13 Pro,256 GB,24000,Bacoor,2,89,Good,,0
+demo-13-pro-256-009,iPhone 13 Pro,256 GB,21500,Quezon City,15,,Good,No repairs,0
+demo-13-pro-256-010,iPhone 13 Pro,256 GB,23800,Manila,21,89,Excellent,No repairs,0
+demo-13-pro-256-011,iPhone 13 Pro,256 GB,17850,Santa Rosa,22,89,Good,Other repair,0
+demo-13-pro-256-012,iPhone 13 Pro,256 GB,23400,Las Piñas,76,87,Excellent,No repairs,0
+demo-13-pro-256-013,iPhone 13 Pro,256 GB,22600,Santa Rosa,19,,Good,,0
+demo-13-pro-256-014,iPhone 13 Pro,256 GB,19350,Pasig,3,97,Fair,No repairs,0
+demo-13-pro-256-015,iPhone 13 Pro,256 GB,25600,Cebu City,66,89,Good,,0
+demo-13-pro-256-016,iPhone 13 Pro,256 GB,18400,Quezon City,62,85,Good,No repairs,0
+demo-13-pro-256-017,iPhone 13 Pro,256 GB,18800,Iloilo City,15,,Excellent,,0
+demo-13-pro-256-018,iPhone 13 Pro,256 GB,19700,Cebu City,21,82,Good,No repairs,0
+demo-13-pro-256-019,iPhone 13 Pro,256 GB,15600,Mandaue,49,,Good,No repairs,0
+demo-13-pro-256-020,iPhone 13 Pro,256 GB,21300,Mandaue,32,88,Fair,Screen replaced,0
+demo-13-pro-256-021,iPhone 13 Pro,256 GB,22300,Quezon City,1,90,Good,No repairs,0
+demo-13-pro-256-022,iPhone 13 Pro,256 GB,19800,Quezon City,18,78,Good,No repairs,0
+demo-13-pro-256-023,iPhone 13 Pro,256 GB,19500,Bacoor,9,65,Good,No repairs,0
+demo-13-pro-256-024,iPhone 13 Pro,256 GB,20800,Quezon City,41,73,Good,No repairs,0
+demo-13-pro-256-025,iPhone 13 Pro,256 GB,16900,Quezon City,18,67,Fair,,0
+demo-13-pro-256-026,iPhone 13 Pro,256 GB,16499,Mandaluyong,30,80,Fair,No repairs,0
+demo-13-pro-256-027,iPhone 13 Pro,256 GB,14600,Bacolod,47,78,Good,No repairs,1
+demo-13-pro-256-028,iPhone 13 Pro,256 GB,24100,Las Piñas,41,93,,Screen replaced,0
+demo-13-pro-256-029,iPhone 13 Pro,256 GB,15300,Bacoor,51,71,Good,Screen replaced,0
+demo-13-pro-256-030,iPhone 13 Pro,256 GB,21500,Quezon City,56,92,Fair,No repairs,0
+demo-13-pro-256-031,iPhone 13 Pro,256 GB,22900,Taguig,15,91,Excellent,No repairs,0
+demo-13-pro-256-032,iPhone 13 Pro,256 GB,21500,Pasig,46,98,Good,,0
+demo-13-pro-256-033,iPhone 13 Pro,256 GB,19899,Iloilo City,18,80,Fair,No repairs,0
+demo-13-pro-256-034,iPhone 13 Pro,256 GB,18800,San Juan,16,98,Good,No repairs,1
+demo-13-pro-256-035,iPhone 13 Pro,256 GB,23500,Quezon City,25,85,,No repairs,0
+demo-13-pro-256-036,iPhone 13 Pro,256 GB,21100,Quezon City,17,81,Fair,No repairs,0
+demo-13-pro-256-037,iPhone 13 Pro,256 GB,13700,Mandaluyong,2,75,Fair,No repairs,0
+demo-13-pro-256-038,iPhone 13 Pro,256 GB,23000,Angeles,30,92,Excellent,,0
+demo-13-pro-256-039,iPhone 13 Pro,256 GB,16500,Las Piñas,49,69,Fair,No repairs,0
+demo-13-pro-256-040,iPhone 13 Pro,256 GB,23100,Manila,44,97,Excellent,,0
+demo-13-pro-256-041,iPhone 13 Pro,256 GB,20000,Makati,66,82,Excellent,,0
+demo-13-pro-256-042,iPhone 13 Pro,256 GB,20400,Baguio,53,77,,No repairs,0
+demo-13-pro-256-043,iPhone 13 Pro,256 GB,23500,Mandaluyong,17,,Good,Battery replaced,0
+demo-13-pro-256-044,iPhone 13 Pro,256 GB,21700,Baguio,73,87,,No repairs,0
+demo-13-pro-512-001,iPhone 13 Pro,512 GB,20200,Antipolo,6,90,Excellent,No repairs,1
+demo-13-pro-512-002,iPhone 13 Pro,512 GB,20800,Quezon City,124,82,Good,No repairs,0
+demo-13-pro-512-003,iPhone 13 Pro,512 GB,25600,Pasig,22,95,Good,,0
+demo-13-pro-512-004,iPhone 13 Pro,512 GB,16600,Taguig,42,95,Good,No repairs,1
+demo-13-pro-512-005,iPhone 13 Pro,512 GB,29599,Mandaluyong,11,100,Good,Battery replaced,0
+demo-13-pro-512-006,iPhone 13 Pro,512 GB,20800,Manila,73,85,Fair,No repairs,0
+demo-13-pro-512-007,iPhone 13 Pro,512 GB,22250,Manila,32,82,Good,No repairs,0
+demo-13-pro-512-008,iPhone 13 Pro,512 GB,24300,Quezon City,10,90,Excellent,,0
+demo-13-pro-512-009,iPhone 13 Pro,512 GB,27100,Quezon City,38,85,Excellent,No repairs,0
+demo-13-pro-512-010,iPhone 13 Pro,512 GB,25000,Antipolo,2,,Excellent,Battery replaced,0
+demo-13-pro-512-011,iPhone 13 Pro,512 GB,17600,San Juan,51,,Fair,,0
+demo-13-pro-512-012,iPhone 13 Pro,512 GB,18900,Antipolo,37,71,,No repairs,0
+demo-13-pro-512-013,iPhone 13 Pro,512 GB,24300,Angeles,123,81,Good,,0
+demo-13-pro-512-014,iPhone 13 Pro,512 GB,24499,Makati,7,85,Fair,No repairs,0
+demo-13-pro-512-015,iPhone 13 Pro,512 GB,23300,Pasig,40,82,Fair,No repairs,0
+demo-13-pro-512-016,iPhone 13 Pro,512 GB,24600,Mandaluyong,83,95,Good,No repairs,0
+demo-13-pro-512-017,iPhone 13 Pro,512 GB,22999,San Juan,12,89,Excellent,No repairs,0
+demo-13-pro-512-018,iPhone 13 Pro,512 GB,21800,Makati,49,96,Good,,1
+demo-13-pro-512-019,iPhone 13 Pro,512 GB,25000,Cagayan de Oro,22,95,Good,Battery replaced,0
+demo-13-pro-512-020,iPhone 13 Pro,512 GB,25000,Manila,8,98,Good,,0
+demo-13-pro-512-021,iPhone 13 Pro,512 GB,19500,Cagayan de Oro,2,63,Good,,0
+demo-13-pro-512-022,iPhone 13 Pro,512 GB,23700,Iloilo City,138,87,Good,No repairs,0
+demo-13-pro-512-023,iPhone 13 Pro,512 GB,25300,San Juan,5,80,Good,No repairs,0
+demo-13-pro-512-024,iPhone 13 Pro,512 GB,20300,Angeles,109,86,Fair,,0
+demo-13-pro-512-025,iPhone 13 Pro,512 GB,21800,Bacolod,4,,Fair,No repairs,0
+demo-13-pro-1tb-001,iPhone 13 Pro,1 TB,20900,Manila,0,69,Good,Other repair,0
+demo-13-pro-1tb-002,iPhone 13 Pro,1 TB,23699,Quezon City,43,78,Good,No repairs,0
+demo-13-pro-1tb-003,iPhone 13 Pro,1 TB,29800,San Juan,14,89,Good,,0
+demo-13-pro-1tb-004,iPhone 13 Pro,1 TB,26999,Angeles,6,90,Excellent,No repairs,0
+demo-13-pro-1tb-005,iPhone 13 Pro,1 TB,22900,Quezon City,47,91,Fair,No repairs,0
+demo-14-128-001,iPhone 14,128 GB,20800,Quezon City,156,,Good,,0
+demo-14-128-002,iPhone 14,128 GB,19100,Cagayan de Oro,16,97,Good,,0
+demo-14-128-003,iPhone 14,128 GB,20999,Manila,22,92,Excellent,No repairs,0
+demo-14-128-004,iPhone 14,128 GB,18600,Bacoor,29,80,Good,,0
+demo-14-128-005,iPhone 14,128 GB,18100,Antipolo,1,81,Good,,0
+demo-14-128-006,iPhone 14,128 GB,18900,Bacolod,89,,Excellent,No repairs,0
+demo-14-128-007,iPhone 14,128 GB,19400,Quezon City,18,80,Fair,Screen replaced,0
+demo-14-128-008,iPhone 14,128 GB,23300,Las Piñas,28,,Good,No repairs,0
+demo-14-128-009,iPhone 14,128 GB,15300,Mandaue,1,98,,No repairs,1
+demo-14-128-010,iPhone 14,128 GB,22600,Quezon City,54,91,Good,No repairs,0
+demo-14-128-011,iPhone 14,128 GB,22700,Makati,0,93,Excellent,No repairs,0
+demo-14-128-012,iPhone 14,128 GB,17600,Makati,2,,Good,Other repair,0
+demo-14-128-013,iPhone 14,128 GB,22500,Caloocan,48,91,,No repairs,0
+demo-14-128-014,iPhone 14,128 GB,14200,Santa Rosa,37,84,Fair,No repairs,0
+demo-14-128-015,iPhone 14,128 GB,19700,Bacolod,82,97,Good,No repairs,0
+demo-14-128-016,iPhone 14,128 GB,22890,Bacoor,43,86,Good,No repairs,0
+demo-14-128-017,iPhone 14,128 GB,19099,Cebu City,2,93,Good,Battery replaced,0
+demo-14-128-018,iPhone 14,128 GB,21500,Quezon City,7,98,Good,,0
+demo-14-128-019,iPhone 14,128 GB,17600,Bacolod,60,95,,Battery replaced,0
+demo-14-128-020,iPhone 14,128 GB,19199,Cagayan de Oro,0,98,Fair,,0
+demo-14-128-021,iPhone 14,128 GB,17500,Makati,81,84,Good,Screen replaced,0
+demo-14-128-022,iPhone 14,128 GB,18400,Mandaluyong,3,78,,No repairs,0
+demo-14-128-023,iPhone 14,128 GB,21500,Taguig,62,95,Good,No repairs,0
+demo-14-128-024,iPhone 14,128 GB,13100,Davao City,47,77,Fair,No repairs,0
+demo-14-128-025,iPhone 14,128 GB,19300,Mandaue,31,90,Good,No repairs,0
+demo-14-128-026,iPhone 14,128 GB,16199,San Juan,156,94,Fair,,0
+demo-14-128-027,iPhone 14,128 GB,21100,Iloilo City,26,84,Excellent,No repairs,0
+demo-14-128-028,iPhone 14,128 GB,15000,Angeles,11,,Good,No repairs,0
+demo-14-128-029,iPhone 14,128 GB,23450,Parañaque,50,,Good,Battery replaced,0
+demo-14-128-030,iPhone 14,128 GB,20100,Antipolo,86,96,Excellent,Battery replaced,0
+demo-14-128-031,iPhone 14,128 GB,17900,Quezon City,21,,Excellent,No repairs,0
+demo-14-128-032,iPhone 14,128 GB,19099,Caloocan,48,71,Excellent,No repairs,0
+demo-14-128-033,iPhone 14,128 GB,16600,Parañaque,87,94,Good,No repairs,0
+demo-14-128-034,iPhone 14,128 GB,16900,Las Piñas,1,89,Fair,No repairs,0
+demo-14-128-035,iPhone 14,128 GB,12399,Quezon City,50,74,,,0
+demo-14-128-036,iPhone 14,128 GB,21599,Quezon City,54,,Fair,No repairs,0
+demo-14-128-037,iPhone 14,128 GB,21500,Bacoor,77,90,Good,Screen replaced,0
+demo-14-128-038,iPhone 14,128 GB,15500,Bacoor,85,98,Good,No repairs,1
+demo-14-128-039,iPhone 14,128 GB,21300,Quezon City,36,98,Excellent,Battery replaced,0
+demo-14-128-040,iPhone 14,128 GB,17300,Bacoor,7,88,Good,No repairs,0
+demo-14-128-041,iPhone 14,128 GB,20100,Pasig,0,,Excellent,No repairs,0
+demo-14-128-042,iPhone 14,128 GB,19799,Manila,4,94,Excellent,Battery replaced,0
+demo-14-128-043,iPhone 14,128 GB,19500,Cebu City,25,,Good,No repairs,0
+demo-14-128-044,iPhone 14,128 GB,16199,Mandaluyong,15,92,Fair,,0
+demo-14-128-045,iPhone 14,128 GB,20000,Taguig,19,82,Excellent,,0
+demo-14-128-046,iPhone 14,128 GB,18400,Mandaluyong,42,,Fair,,0
+demo-14-128-047,iPhone 14,128 GB,16500,Makati,57,92,Good,,0
+demo-14-128-048,iPhone 14,128 GB,17690,Parañaque,64,89,Good,,0
+demo-14-128-049,iPhone 14,128 GB,19500,Quezon City,34,,Good,No repairs,0
+demo-14-128-050,iPhone 14,128 GB,17800,Pasig,40,90,,,0
+demo-14-128-051,iPhone 14,128 GB,18600,Quezon City,90,,Fair,No repairs,0
+demo-14-128-052,iPhone 14,128 GB,14000,Angeles,32,93,Fair,Battery replaced,0
+demo-14-128-053,iPhone 14,128 GB,19700,Bacolod,1,84,Excellent,,0
+demo-14-128-054,iPhone 14,128 GB,20400,Mandaue,6,99,Excellent,,0
+demo-14-128-055,iPhone 14,128 GB,15800,Iloilo City,50,,Fair,No repairs,0
+demo-14-256-001,iPhone 14,256 GB,22900,Taguig,3,88,,Screen replaced,0
+demo-14-256-002,iPhone 14,256 GB,13900,Angeles,129,88,Excellent,,1
+demo-14-256-003,iPhone 14,256 GB,16900,Angeles,28,86,Fair,,0
+demo-14-256-004,iPhone 14,256 GB,21300,Manila,36,93,Fair,No repairs,0
+demo-14-256-005,iPhone 14,256 GB,23400,Taguig,0,71,Good,,0
+demo-14-256-006,iPhone 14,256 GB,17100,Bacoor,77,75,Good,,0
+demo-14-256-007,iPhone 14,256 GB,16900,Makati,11,,Good,,0
+demo-14-256-008,iPhone 14,256 GB,24200,Pasig,89,89,Fair,No repairs,0
+demo-14-256-009,iPhone 14,256 GB,24600,Quezon City,110,,Good,Battery replaced,0
+demo-14-256-010,iPhone 14,256 GB,20300,Quezon City,176,83,Fair,,0
+demo-14-256-011,iPhone 14,256 GB,21300,Las Piñas,43,83,Excellent,No repairs,0
+demo-14-256-012,iPhone 14,256 GB,20200,Caloocan,40,,Fair,,0
+demo-14-256-013,iPhone 14,256 GB,26100,Quezon City,67,87,Excellent,No repairs,0
+demo-14-256-014,iPhone 14,256 GB,18900,Mandaluyong,121,76,Fair,No repairs,0
+demo-14-256-015,iPhone 14,256 GB,24700,Caloocan,165,96,Good,,0
+demo-14-256-016,iPhone 14,256 GB,22400,Bacolod,113,94,Good,Battery replaced,0
+demo-14-256-017,iPhone 14,256 GB,25200,Quezon City,13,95,Excellent,Battery replaced,0
+demo-14-256-018,iPhone 14,256 GB,21900,Iloilo City,94,98,Fair,No repairs,0
+demo-14-256-019,iPhone 14,256 GB,17300,Makati,28,74,Fair,No repairs,0
+demo-14-256-020,iPhone 14,256 GB,20600,Makati,1,84,Fair,No repairs,0
+demo-14-256-021,iPhone 14,256 GB,20100,Pasig,14,86,Good,Screen replaced,0
+demo-14-256-022,iPhone 14,256 GB,20899,Baguio,118,88,Good,,0
+demo-14-256-023,iPhone 14,256 GB,27900,Davao City,30,95,Good,No repairs,0
+demo-14-256-024,iPhone 14,256 GB,18200,Quezon City,35,82,Fair,,0
+demo-14-256-025,iPhone 14,256 GB,18200,Quezon City,75,77,Good,No repairs,0
+demo-14-256-026,iPhone 14,256 GB,22700,Angeles,15,,,No repairs,0
+demo-14-256-027,iPhone 14,256 GB,23200,Angeles,33,80,Good,No repairs,0
+demo-14-256-028,iPhone 14,256 GB,21900,Cagayan de Oro,22,99,Excellent,Battery replaced,0
+demo-14-256-029,iPhone 14,256 GB,13500,Makati,19,76,Fair,No repairs,1
+demo-14-256-030,iPhone 14,256 GB,18600,Angeles,49,84,Good,Screen replaced,0
+demo-14-256-031,iPhone 14,256 GB,23200,Caloocan,55,,Good,,0
+demo-14-256-032,iPhone 14,256 GB,18700,Cagayan de Oro,18,69,Good,No repairs,0
+demo-14-256-033,iPhone 14,256 GB,20200,Manila,8,83,Good,No repairs,0
+demo-14-256-034,iPhone 14,256 GB,24600,Antipolo,0,84,,No repairs,0
+demo-14-256-035,iPhone 14,256 GB,23999,Quezon City,66,90,Good,No repairs,0
+demo-14-512-001,iPhone 14,512 GB,21200,Bacolod,29,100,Excellent,,1
+demo-14-512-002,iPhone 14,512 GB,27000,Pasig,0,,Good,No repairs,0
+demo-14-512-003,iPhone 14,512 GB,25400,Quezon City,71,82,Excellent,No repairs,0
+demo-14-512-004,iPhone 14,512 GB,25400,Taguig,33,89,Good,No repairs,0
+demo-14-512-005,iPhone 14,512 GB,25900,Antipolo,32,83,Good,,0
+demo-14-512-006,iPhone 14,512 GB,21900,Bacoor,16,73,Good,No repairs,0
+demo-14-512-007,iPhone 14,512 GB,20000,Caloocan,34,,Fair,Screen replaced,0
+demo-14-512-008,iPhone 14,512 GB,22800,Quezon City,73,98,Fair,,0
+demo-14-512-009,iPhone 14,512 GB,23900,Makati,10,98,Excellent,Battery replaced,0
+demo-14-512-010,iPhone 14,512 GB,25600,Cebu City,72,80,Good,No repairs,0
+demo-14-512-011,iPhone 14,512 GB,26300,Makati,10,95,Good,Battery replaced,0
+demo-14-512-012,iPhone 14,512 GB,22400,Parañaque,13,96,Fair,No repairs,0
+demo-14-512-013,iPhone 14,512 GB,19200,Caloocan,21,,Fair,No repairs,0
+demo-14-512-014,iPhone 14,512 GB,32300,Makati,127,100,Good,Battery replaced,0
+demo-14-512-015,iPhone 14,512 GB,21000,Iloilo City,67,86,Fair,No repairs,0
+demo-14-512-016,iPhone 14,512 GB,27200,Pasig,55,86,Excellent,No repairs,0
+demo-14-512-017,iPhone 14,512 GB,22200,Davao City,80,74,Good,No repairs,0
+demo-14-512-018,iPhone 14,512 GB,26800,Caloocan,91,80,Excellent,,0
+demo-14-512-019,iPhone 14,512 GB,26550,Caloocan,123,89,Good,No repairs,0
+demo-14-512-020,iPhone 14,512 GB,25300,Manila,42,91,Good,No repairs,0
+demo-14-512-021,iPhone 14,512 GB,21900,Mandaluyong,131,,Good,No repairs,0
+demo-14-512-022,iPhone 14,512 GB,16200,Davao City,6,,Fair,No repairs,0
+demo-15-128-001,iPhone 15,128 GB,18550,Las Piñas,54,87,,,0
+demo-15-128-002,iPhone 15,128 GB,23100,Quezon City,42,91,Fair,No repairs,0
+demo-15-128-003,iPhone 15,128 GB,21699,Manila,4,79,Good,No repairs,0
+demo-15-128-004,iPhone 15,128 GB,23699,Manila,73,93,Good,No repairs,0
+demo-15-128-005,iPhone 15,128 GB,21700,Mandaluyong,25,89,Good,No repairs,0
+demo-15-128-006,iPhone 15,128 GB,22500,Santa Rosa,68,85,Good,No repairs,0
+demo-15-128-007,iPhone 15,128 GB,20300,Makati,38,99,Good,No repairs,0
+demo-15-128-008,iPhone 15,128 GB,21699,Pasig,132,95,Fair,No repairs,0
+demo-15-128-009,iPhone 15,128 GB,22300,Davao City,123,76,Excellent,,0
+demo-15-128-010,iPhone 15,128 GB,23000,Manila,27,,Good,Battery replaced,0
+demo-15-128-011,iPhone 15,128 GB,16800,Santa Rosa,20,71,Good,No repairs,0
+demo-15-128-012,iPhone 15,128 GB,24400,Quezon City,16,98,Good,No repairs,0
+demo-15-128-013,iPhone 15,128 GB,21100,Iloilo City,49,,Fair,No repairs,0
+demo-15-128-014,iPhone 15,128 GB,28299,Cebu City,45,100,Good,No repairs,0
+demo-15-128-015,iPhone 15,128 GB,22500,Manila,18,81,Fair,No repairs,0
+demo-15-128-016,iPhone 15,128 GB,22100,Taguig,45,97,Good,No repairs,1
+demo-15-128-017,iPhone 15,128 GB,20200,Mandaluyong,0,91,Fair,Other repair,0
+demo-15-128-018,iPhone 15,128 GB,26799,Manila,67,93,Excellent,No repairs,0
+demo-15-128-019,iPhone 15,128 GB,21400,Caloocan,23,76,Fair,No repairs,0
+demo-15-128-020,iPhone 15,128 GB,22700,Baguio,24,95,Good,,0
+demo-15-128-021,iPhone 15,128 GB,30400,Parañaque,7,100,Excellent,,0
+demo-15-128-022,iPhone 15,128 GB,20600,Cebu City,62,95,,,0
+demo-15-128-023,iPhone 15,128 GB,24100,Quezon City,21,93,,No repairs,0
+demo-15-128-024,iPhone 15,128 GB,22700,Mandaluyong,43,96,Good,,0
+demo-15-128-025,iPhone 15,128 GB,20900,Manila,66,93,Good,No repairs,0
+demo-15-128-026,iPhone 15,128 GB,24600,Pasig,21,91,Good,,0
+demo-15-128-027,iPhone 15,128 GB,26600,Baguio,102,100,Good,No repairs,0
+demo-15-128-028,iPhone 15,128 GB,30600,Pasig,129,100,Excellent,No repairs,0
+demo-15-128-029,iPhone 15,128 GB,13000,Parañaque,60,80,,,1
+demo-15-128-030,iPhone 15,128 GB,20300,Cagayan de Oro,72,92,Fair,Other repair,0
+demo-15-128-031,iPhone 15,128 GB,20700,Cagayan de Oro,1,,Excellent,,0
+demo-15-128-032,iPhone 15,128 GB,24099,Santa Rosa,45,94,Good,No repairs,0
+demo-15-128-033,iPhone 15,128 GB,22499,Quezon City,0,94,Good,,0
+demo-15-128-034,iPhone 15,128 GB,17499,Bacolod,67,73,Fair,No repairs,0
+demo-15-128-035,iPhone 15,128 GB,23150,Manila,40,96,Excellent,Battery replaced,0
+demo-15-128-036,iPhone 15,128 GB,25200,Mandaluyong,0,95,Excellent,Battery replaced,0
+demo-15-128-037,iPhone 15,128 GB,29300,Caloocan,103,91,Excellent,No repairs,0
+demo-15-128-038,iPhone 15,128 GB,28400,Davao City,33,93,Good,No repairs,0
+demo-15-128-039,iPhone 15,128 GB,27700,Mandaue,60,93,Excellent,,0
+demo-15-128-040,iPhone 15,128 GB,27300,Mandaluyong,94,90,Good,No repairs,0
+demo-15-128-041,iPhone 15,128 GB,24700,Santa Rosa,30,100,Good,No repairs,0
+demo-15-128-042,iPhone 15,128 GB,27500,Iloilo City,30,100,Excellent,,0
+demo-15-128-043,iPhone 15,128 GB,29300,Antipolo,0,92,Excellent,No repairs,0
+demo-15-128-044,iPhone 15,128 GB,27200,Bacoor,73,91,Good,No repairs,0
+demo-15-128-045,iPhone 15,128 GB,23300,Santa Rosa,2,91,Good,,0
+demo-15-128-046,iPhone 15,128 GB,17400,Quezon City,10,77,Good,,0
+demo-15-128-047,iPhone 15,128 GB,24100,Mandaue,44,86,Excellent,No repairs,0
+demo-15-128-048,iPhone 15,128 GB,26199,Bacoor,157,83,Good,No repairs,0
+demo-15-128-049,iPhone 15,128 GB,17900,San Juan,28,,Good,No repairs,0
+demo-15-128-050,iPhone 15,128 GB,22300,Santa Rosa,8,84,Good,No repairs,0
+demo-15-128-051,iPhone 15,128 GB,16999,Taguig,30,96,Fair,Battery replaced,0
+demo-15-128-052,iPhone 15,128 GB,25800,Antipolo,78,98,Good,No repairs,0
+demo-15-128-053,iPhone 15,128 GB,27700,Pasig,153,100,Excellent,Battery replaced,0
+demo-15-128-054,iPhone 15,128 GB,27400,Manila,5,99,Good,,0
+demo-15-128-055,iPhone 15,128 GB,25800,Santa Rosa,39,,Good,,0
+demo-15-128-056,iPhone 15,128 GB,18300,Angeles,51,89,Fair,No repairs,0
+demo-15-128-057,iPhone 15,128 GB,10100,Taguig,31,78,Good,No repairs,1
+demo-15-128-058,iPhone 15,128 GB,28400,Quezon City,2,87,Excellent,No repairs,0
+demo-15-128-059,iPhone 15,128 GB,20790,Cagayan de Oro,127,93,,No repairs,0
+demo-15-128-060,iPhone 15,128 GB,19000,Mandaue,61,84,Fair,No repairs,0
+demo-15-128-061,iPhone 15,128 GB,17600,Makati,21,84,Good,No repairs,0
+demo-15-128-062,iPhone 15,128 GB,22100,Makati,14,98,Fair,No repairs,0
+demo-15-256-001,iPhone 15,256 GB,31800,Mandaue,47,98,Good,Battery replaced,0
+demo-15-256-002,iPhone 15,256 GB,24000,Las Piñas,24,82,Good,,0
+demo-15-256-003,iPhone 15,256 GB,23400,Mandaluyong,0,94,Good,Battery replaced,0
+demo-15-256-004,iPhone 15,256 GB,26500,Mandaluyong,64,,Good,,0
+demo-15-256-005,iPhone 15,256 GB,23200,Manila,51,86,Fair,No repairs,0
+demo-15-256-006,iPhone 15,256 GB,27300,Pasig,55,89,Excellent,,0
+demo-15-256-007,iPhone 15,256 GB,20300,Makati,37,69,Good,,0
+demo-15-256-008,iPhone 15,256 GB,12300,Manila,4,77,Good,No repairs,1
+demo-15-256-009,iPhone 15,256 GB,30800,Quezon City,4,100,,No repairs,0
+demo-15-256-010,iPhone 15,256 GB,23200,Quezon City,46,93,Good,,0
+demo-15-256-011,iPhone 15,256 GB,22800,Manila,144,94,Good,Screen replaced,0
+demo-15-256-012,iPhone 15,256 GB,22300,Parañaque,27,96,Fair,,1
+demo-15-256-013,iPhone 15,256 GB,25300,Makati,154,90,Fair,Other repair,0
+demo-15-256-014,iPhone 15,256 GB,20700,Davao City,25,,Fair,No repairs,0
+demo-15-256-015,iPhone 15,256 GB,24300,Iloilo City,79,68,Fair,No repairs,0
+demo-15-256-016,iPhone 15,256 GB,33800,Las Piñas,2,98,Excellent,No repairs,0
+demo-15-256-017,iPhone 15,256 GB,26100,Quezon City,13,85,Good,No repairs,0
+demo-15-256-018,iPhone 15,256 GB,31300,Pasig,41,97,Excellent,,0
+demo-15-256-019,iPhone 15,256 GB,27000,Parañaque,38,94,Good,,0
+demo-15-256-020,iPhone 15,256 GB,24500,Mandaue,155,96,Good,No repairs,0
+demo-15-256-021,iPhone 15,256 GB,23400,Taguig,2,86,Excellent,No repairs,0
+demo-15-256-022,iPhone 15,256 GB,25600,Angeles,74,,Good,,0
+demo-15-256-023,iPhone 15,256 GB,25600,Baguio,74,75,,No repairs,0
+demo-15-256-024,iPhone 15,256 GB,24900,Makati,4,86,Good,No repairs,0
+demo-15-256-025,iPhone 15,256 GB,22100,Santa Rosa,35,,Good,,0
+demo-15-256-026,iPhone 15,256 GB,29599,Las Piñas,113,87,Good,,0
+demo-15-256-027,iPhone 15,256 GB,23800,Mandaue,22,89,Excellent,No repairs,0
+demo-15-256-028,iPhone 15,256 GB,26500,Cebu City,7,98,Good,Battery replaced,0
+demo-15-256-029,iPhone 15,256 GB,17600,Las Piñas,42,100,Good,No repairs,1
+demo-15-256-030,iPhone 15,256 GB,27500,Taguig,45,84,,No repairs,0
+demo-15-256-031,iPhone 15,256 GB,19700,Antipolo,74,84,Fair,No repairs,0
+demo-15-256-032,iPhone 15,256 GB,31600,San Juan,76,81,Excellent,No repairs,0
+demo-15-256-033,iPhone 15,256 GB,26300,Mandaluyong,33,94,Good,,0
+demo-15-256-034,iPhone 15,256 GB,25000,Quezon City,6,83,Good,No repairs,0
+demo-15-256-035,iPhone 15,256 GB,29300,San Juan,7,,Excellent,No repairs,0
+demo-15-256-036,iPhone 15,256 GB,28000,Makati,1,100,Excellent,No repairs,0
+demo-15-256-037,iPhone 15,256 GB,24100,Angeles,73,89,Good,Screen replaced,0
+demo-15-256-038,iPhone 15,256 GB,24500,Quezon City,26,87,Fair,Screen replaced,0
+demo-15-256-039,iPhone 15,256 GB,24100,Bacoor,69,89,Good,No repairs,0
+demo-15-256-040,iPhone 15,256 GB,29700,Mandaluyong,33,86,Excellent,No repairs,0
+demo-15-256-041,iPhone 15,256 GB,15300,Taguig,57,74,Fair,No repairs,0
+demo-15-256-042,iPhone 15,256 GB,17799,Angeles,69,89,Fair,,1
+demo-15-256-043,iPhone 15,256 GB,23799,Las Piñas,14,88,Excellent,No repairs,0
+demo-15-512-001,iPhone 15,512 GB,34699,Cebu City,52,,Excellent,No repairs,0
+demo-15-512-002,iPhone 15,512 GB,31200,Davao City,54,97,Good,,0
+demo-15-512-003,iPhone 15,512 GB,21890,Las Piñas,4,77,Fair,No repairs,0
+demo-15-512-004,iPhone 15,512 GB,29800,Cagayan de Oro,47,100,Good,,0
+demo-15-512-005,iPhone 15,512 GB,36000,Cebu City,0,89,Excellent,No repairs,0
+demo-15-512-006,iPhone 15,512 GB,34300,Angeles,93,90,Good,No repairs,0
+demo-15-512-007,iPhone 15,512 GB,30700,Manila,54,75,Fair,,0
+demo-15-512-008,iPhone 15,512 GB,19600,Pasig,64,94,,Screen replaced,1
+demo-15-512-009,iPhone 15,512 GB,35100,Mandaluyong,75,100,Good,Battery replaced,0
+demo-15-512-010,iPhone 15,512 GB,32900,Manila,64,91,Excellent,,0
+demo-15-512-011,iPhone 15,512 GB,33700,Pasig,79,93,Good,No repairs,0
+demo-15-512-012,iPhone 15,512 GB,35400,Quezon City,26,100,Excellent,No repairs,0
+demo-15-512-013,iPhone 15,512 GB,24600,Cebu City,62,78,Fair,No repairs,0
+demo-15-512-014,iPhone 15,512 GB,27150,Antipolo,59,86,Fair,No repairs,0
+demo-15-512-015,iPhone 15,512 GB,32000,Bacolod,160,93,Excellent,,0
+demo-15-512-016,iPhone 15,512 GB,31600,Makati,20,88,Good,,0
+demo-15-512-017,iPhone 15,512 GB,33399,Quezon City,8,94,Excellent,Battery replaced,0
+demo-15-512-018,iPhone 15,512 GB,32800,Parañaque,48,92,Good,No repairs,0
+demo-15-512-019,iPhone 15,512 GB,34000,Parañaque,0,94,Excellent,,0
+demo-15-512-020,iPhone 15,512 GB,28300,Manila,40,91,Fair,No repairs,0
+demo-15-512-021,iPhone 15,512 GB,26700,Quezon City,61,89,Fair,,0
+demo-15-512-022,iPhone 15,512 GB,36100,Pasig,34,94,Good,No repairs,0
+demo-15-512-023,iPhone 15,512 GB,33600,Bacoor,5,81,Excellent,No repairs,0
+demo-15-512-024,iPhone 15,512 GB,25700,Parañaque,4,86,,No repairs,0
+demo-15-512-025,iPhone 15,512 GB,35200,Mandaluyong,80,100,Good,No repairs,0
