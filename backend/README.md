@@ -1,6 +1,6 @@
 # Second Look evaluation API
 
-This FastAPI service evaluates secondhand iPhone asking prices against sample listings stored in SQLite. It also sends screenshot extraction and chat requests to Groq when configured. Evaluations and chat history stay in the Flutter session.
+This FastAPI service evaluates secondhand iPhone asking prices against listings stored in SQLite. It also sends screenshot extraction and chat requests to Groq when configured. Evaluations and chat history stay in the Flutter session.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Open [API docs](http://127.0.0.1:8000/docs) to try `POST /v1/evaluations`. A bas
 }
 ```
 
-This returns 12 matches and a ₱14,725–₱16,874 range. To see how battery health changes a comparison, try an iPhone 13 with 256 GB in good condition at ₱16,700. A 94% battery places the asking price below its matched range, and a 76% battery places it above. The iPhone 13 Pro with 1 TB is the five-listing example.
+In sample mode, this returns 12 matches and a ₱14,725–₱16,874 range. To see how battery health changes a comparison in that mode, try an iPhone 13 with 256 GB in good condition at ₱16,700. A 94% battery places the asking price below its matched range, and a 76% battery places it above. The iPhone 13 Pro with 1 TB is the five-listing example.
 
 From the Flutter project's root, start the app with the API address:
 
@@ -70,13 +70,21 @@ flutter run -d windows --dart-define=SECOND_LOOK_API_URL=http://127.0.0.1:8000
 
 Each evaluation returns a single `verdict` with optional buying guidance. For reported defects, the result shows the asking price, price verdict, and the faults covered by the comparison. Setup restrictions take priority over price. Reported Activation Lock stops the comparison.
 
+- [Collected CSV](data/collected_comparables.csv) is the default. It has 120 cleaned workbook rows and 638 generated examples, for 758 total. Rows use the original sample columns plus source metadata and the reported issues and inclusions. Unknown listing ages stay blank. For recency, listings with unknown ages use the date they were observed. Listings reported as new stay in the file and are excluded from used-phone comparisons.
+- The backend uses collected prices first. When a group has too few eligible rows, generated examples can bring the group up to eight matches for the same model and storage. The app labels them and gives a mixed result low confidence. Groups without eligible collected or generated prices can use the original demo dataset, with a source label.
 - [Sample CSV](data/comparable_listings.csv) contains 758 synthetic listings across 19 model and storage combinations and 21 Philippine locations. Prices vary with capacity, condition, battery health, repair history, and seller-to-seller variation. Some details are unreported. The seed includes 109 listings excluded for age, defects, or both.
-- On startup, SQLite imports the CSV and 20 synthetic [listings with specific defects](data/defective_listings.json). It replaces seeded rows when either listing fixture changes. The `demo-` ID prefix is reserved for the seed. The first refresh also removes the 55 original sample IDs. Set `SECOND_LOOK_DATABASE` to use another SQLite file. The sample clock is fixed to November 21, 2026 for reproducible results.
-- The API starts with the previous 90 days of listings for the same model and storage, excluding listings with defects. It tries repair history, condition, then battery band in order. Each filter narrows the pool only when at least eight matches remain.
+- Set `SECOND_LOOK_DATASET=sample` in `backend/.env` and restart to run the original demo CSV and 20 synthetic [listings with specific defects](data/defective_listings.json). SQLite tracks the sources separately and refreshes the affected source when its fixture changes. Set `SECOND_LOOK_DATABASE` to use another SQLite file. The sample clock is fixed to November 21, 2026 for reproducible results.
+- The API starts with same-model and same-storage comparisons within a 90-day window. It tries repair history, condition, then battery band in order. Each filter narrows the pool only when at least eight matches remain.
 - The result includes the exact evidence, applied and skipped filters, minimum, maximum, median, confidence, and the middle-half asking-price range. Quartile boundaries are linearly interpolated and rounded to whole pesos. The signed peso difference is measured from the nearest boundary when outside the range.
 - Activation Lock and unsupported devices return a stopped result. Stated defects and network locks return warnings. Thin data returns the matches and an explanation. SQLite stores comparison fixtures. The API does not persist buyer requests.
 
-The price anchors use public Philippine asking prices as a plausibility check. Less common capacities use estimated storage premiums. The CSV supports prototype evaluation, and a market estimate would require recurring collection of representative listings. [Apple storage specifications](https://support.apple.com/en-us/108044), [Carousell iPhone 11](https://www.carousell.ph/iphone-11-64gb/q/), [iPhone 12](https://www.carousell.ph/mobile-phones-gadgets/iphone-12-series/iphone-12/q-5285/), [iPhone 13](https://www.carousell.ph/mobile-phones-gadgets/iphone-13-series/iphone-13/q-2236/), [iPhone 13 Pro](https://www.carousell.ph/mobile-phones-gadgets/iphone-13-series/iphone-13-pro-256-gb/q-2236/), [iPhone 14](https://www.carousell.ph/iphone-14-128/q/), [iPhone 15](https://www.carousell.ph/mobile-phones-gadgets/iphone-15-series/iphone-128/q-6367/).
+The original sample price anchors use public Philippine asking prices as a plausibility check. Less common capacities use estimated storage premiums. [Apple storage specifications](https://support.apple.com/en-us/108044), [Carousell iPhone 11](https://www.carousell.ph/iphone-11-64gb/q/), [iPhone 12](https://www.carousell.ph/mobile-phones-gadgets/iphone-12-series/iphone-12/q-5285/), [iPhone 13](https://www.carousell.ph/mobile-phones-gadgets/iphone-13-series/iphone-13/q-2236/), [iPhone 13 Pro](https://www.carousell.ph/mobile-phones-gadgets/iphone-13-series/iphone-13-pro-256-gb/q-2236/), [iPhone 14](https://www.carousell.ph/iphone-14-128/q/), [iPhone 15](https://www.carousell.ph/mobile-phones-gadgets/iphone-15-series/iphone-128/q-6367/).
+
+To refresh the collected data, run the importer from `backend/` using Python with `openpyxl` installed and the workbook's observation date. The workbook is read-only during import. Restart the backend after generating the CSV.
+
+```sh
+python scripts/import_collected_listings.py "path/to/real_listings.xlsx" --observed-on 2026-11-26
+```
 
 ### Defect pricing samples
 
@@ -84,7 +92,7 @@ The [defect catalog](data/defects.json) maps reported symptoms to defect codes a
 
 When direct matches are sparse, the backend finds the largest supported set of faults for the same model, storage, and compatible reference profile. It subtracts the difference between the working and faulty groups’ median asking prices from both ends of the base range. A single cohort supplies the deduction. The card labels the estimate partial when other faults remain unpriced. Minor scratches can be covered by the matched condition grade.
 
-Try an **iPhone 13 · 128 GB** in **Good** condition at **80%** battery health and a **₱10,000** asking price, with repairs left Unknown. **No Face ID, Broken Screen** gives a **₱3,400** deduction and a **₱11,325–₱13,474** estimate. Add **restarts during calls** to see a partial estimate. Enter **charging port not working** on its own for a **₱1,800** deduction, or **basag screen, gumagana pa yung touch** for eight direct matches. All these prices come from synthetic samples.
+In sample mode, try an **iPhone 13 · 128 GB** in **Good** condition at **80%** battery health and a **₱10,000** asking price, with repairs left Unknown. **No Face ID, Broken Screen** gives a **₱3,400** deduction and a **₱11,325–₱13,474** estimate. Add **restarts during calls** to see a partial estimate. Enter **charging port not working** on its own for a **₱1,800** deduction, or **basag screen, gumagana pa yung touch** for eight direct matches. All these prices come from synthetic samples.
 
 The API returns `defect_impacts` with each fault’s pricing status. The optional `defect_comparison` gives the method and, for a deduction, the original range, amount, dates, and pair count. The listing rows keep their original asking prices. Restart the backend after editing the fixtures.
 

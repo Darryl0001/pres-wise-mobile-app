@@ -108,6 +108,67 @@ Future<void> pickScreenshot(WidgetTester t, String label) async {
 }
 
 void main() {
+  testWidgets('collected and generated matches show their sources at 320', (
+    t,
+  ) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(320, 740);
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+
+    final client = MockClient((request) async {
+      expect(request.url.path, '/v1/evaluations');
+      return http.Response(
+        jsonEncode({
+          'status': 'compared',
+          'source': 'supplemented_data',
+          'minimum_matches': 8,
+          'matched_count': 8,
+          'recency_days': 90,
+          'comparison': {
+            'low': 17000,
+            'high': 20000,
+            'median': 18500,
+            'difference': 0,
+          },
+          'filters': [],
+          'warnings': [],
+          'seller_questions': [],
+          'matches': [
+            for (int index = 0; index < 8; index++)
+              {
+                'id': 'listing-$index',
+                'source': index == 1 ? 'generated' : 'collected',
+                'asking_price': 17000 + index * 500,
+                'location': 'Manila',
+                'model': 'iPhone 13',
+                'storage': '128 GB',
+                'age_days': index == 1 ? 4 : null,
+              },
+          ],
+        }),
+        200,
+      );
+    });
+    addTearDown(client.close);
+    await t.pumpWidget(
+      PriceCheckApp(
+        evaluate: EvaluationApi(
+          'http://localhost:8000',
+          client: client,
+        ).evaluate,
+      ),
+    );
+    await openFixture(t, Listing.demo());
+    await tapText(t, 'Compare price');
+    expect(find.text('7 collected listings · 1 generated example'), findsOne);
+    await tapText(t, '8 compared listings');
+    expect(find.text('Listings used'), findsOne);
+    expect(find.text('Collected listing · Age unknown'), findsWidgets);
+    expect(find.text('Generated example · 4 days ago'), findsOne);
+    expect(t.takeException(), isNull);
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     final loader = FontLoader('Inter')

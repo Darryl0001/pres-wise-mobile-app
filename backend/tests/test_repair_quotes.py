@@ -36,7 +36,7 @@ class RepairQuoteTests(unittest.TestCase):
         directory = self.enterContext(TemporaryDirectory())
         self.database = Path(directory) / "quotes.sqlite3"
         self.clock = self.enterContext(patch("app.repair_quotes.quote_today", return_value=TODAY))
-        self.client = self.enterContext(TestClient(create_app(self.database)))
+        self.client = self.enterContext(TestClient(create_app(self.database, dataset="sample")))
 
     def lookup(self, listing=None):
         reply = self.client.post(f"{QUOTES}/lookup", json=listing or LISTING)
@@ -56,7 +56,7 @@ class RepairQuoteTests(unittest.TestCase):
         )
         self.assertEqual(self.client.post(QUOTES, json=QUOTE).json()["id"], quote["id"])
 
-        with TestClient(create_app(self.database)) as restarted:
+        with TestClient(create_app(self.database, dataset="sample")) as restarted:
             response = restarted.post(
                 f"{QUOTES}/lookup",
                 json=LISTING | {"model": "iphone 13 blue", "storage": "128GB", "asking_price": 12500},

@@ -12,7 +12,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from app.accessories import accessory_catalog
-from app.database import SAMPLE_FILE, SCHEMA, load_adjustment_evidence
+from app.database import COLLECTED_FILE, SAMPLE_FILE, SCHEMA, load_adjustment_evidence
 from app.main import create_app
 
 
@@ -21,13 +21,39 @@ class EvaluationApiTests(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, {"GROQ_API_KEY": ""}))
         folder = self.enterContext(TemporaryDirectory())
         self.database = Path(folder) / "test.sqlite3"
-        self.client = self.enterContext(TestClient(create_app(self.database)))
+        self.client = self.enterContext(TestClient(create_app(self.database, dataset="sample")))
 
     def compare(self, **changes):
         listing = {"model": "iPhone 13", "storage": "128 GB", "asking_price": 24500}
         response = self.client.post("/v1/evaluations", json=listing | changes)
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()
+
+    def test_collected_dataset_keeps_demo_rows_and_fills_only_the_match_shortfall(self):
+        with COLLECTED_FILE.open(encoding="utf-8", newline="") as file:
+            imported = list(csv.DictReader(file))
+        with SAMPLE_FILE.open(encoding="utf-8", newline="") as file:
+            self.assertEqual(len(imported), sum(1 for _ in csv.DictReader(file)))
+        self.assertEqual(len({row["id"] for row in imported}), len(imported))
+        with patch("app.main.date") as today, TestClient(create_app(self.database, dataset="collected")) as client:
+            today.today.return_value = date.fromisoformat(imported[0]["observed_on"])
+            request = {"model": "iPhone 11", "storage": "128 GB", "asking_price": 9500}
+            response = client.post("/v1/evaluations", json=request)
+            self.assertEqual(response.status_code, 200, response.text)
+            comparison = response.json()
+            self.assertEqual(comparison["source"], "supplemented_data")
+            self.assertEqual(comparison["confidence"], "low")
+            sources = [row["source"] for row in comparison["matches"]]
+            self.assertEqual(sources.count("collected"), 7)
+            self.assertEqual(sources.count("generated"), 1)
+            self.assertTrue(any(row["source"] == "collected" and row["age_days"] is None for row in comparison["matches"]))
+            fallback = client.post("/v1/evaluations", json=request | {"model": "iPhone 15"}).json()
+            self.assertEqual(fallback["source"], "sample_data")
+            self.assertTrue(all(row["source"] == "sample" for row in fallback["matches"]))
+        with closing(sqlite3.connect(self.database)) as connection:
+            counts = dict(connection.execute("SELECT source, COUNT(*) FROM comparable_listings GROUP BY source"))
+        self.assertEqual(counts, {"sample": 778, "collected": 120, "generated": 638})
+        self.assertEqual(self.compare()["source"], "sample_data")
 
     def test_accessory_amounts_use_recent_standalone_evidence_and_leave_phone_verdict_unchanged(self):
         catalog = self.database.with_name("accessory_prices.json")
@@ -152,9 +178,11 @@ class EvaluationApiTests(unittest.TestCase):
         expected = self.compare(model="iPhone 11", **listing)
         self.assertEqual(expected["status"], "compared")
         self.assertEqual(self.compare(model="Iphone11 white starlight", **listing), expected)
-        for model in ("iPhone 11 Pro Max white", "iPhone 13 mini starlight"):
-            with self.subTest(model=model):
-                self.assertEqual(self.compare(model=model, **listing)["status"], "stopped")
+        self.assertEqual(
+            self.compare(model="iPhone 11 Pro Max white", **listing),
+            self.compare(model="iPhone 11 Pro Max", **listing),
+        )
+        self.assertEqual(self.compare(model="iPhone 13 mini starlight", **listing)["status"], "stopped")
 
     def test_known_defect_and_network_lock_produce_warnings(self):
         result = self.compare(known_defects="Face ID is broken", network_lock="GPP")
@@ -471,7 +499,7 @@ class EvaluationApiTests(unittest.TestCase):
         with closing(sqlite3.connect(self.database)) as connection, connection:
             count = connection.execute("SELECT COUNT(*) FROM comparable_listings").fetchone()[0]
             connection.execute("UPDATE comparable_listings SET asking_price=10000 WHERE id=?", (sample_id,))
-        with TestClient(create_app(self.database)) as client:
+        with TestClient(create_app(self.database, dataset="sample")) as client:
             self.assertEqual(client.get("/health").json(), {"status": "ok"})
         with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(connection.execute("SELECT COUNT(*) FROM comparable_listings").fetchone()[0], count)
@@ -492,7 +520,7 @@ class EvaluationApiTests(unittest.TestCase):
                 """,
                 [("13-128-01",), ("demo-obsolete-001",), ("custom-01",)],
             )
-        with TestClient(create_app(database)) as client:
+        with TestClient(create_app(database, dataset="sample")) as client:
             self.assertEqual(client.get("/health").json(), {"status": "ok"})
         with closing(sqlite3.connect(database)) as connection:
             ids = {row[0] for row in connection.execute("SELECT id FROM comparable_listings")}

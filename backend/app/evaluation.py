@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 
 from .accessories import EstimateAccessories, accessory_values
-from .database import load_adjustment_evidence, load_comparables
+from .database import Dataset, load_adjustment_evidence, load_baseline, load_comparables
 from .defects import (
     BROAD_FAULT_CODES, CLAUSE_SEPARATOR, ReportedFault, defect_catalog, defect_label, defect_question,
     normalized, reported_claim, reported_faults,
@@ -19,8 +19,13 @@ from .models import (
     ListingInput, MatchFilter, PriceAdjustment, PriceComparison, RepairImpact,
 )
 
-SUPPORTED_MODELS = ("iPhone 11", "iPhone 12", "iPhone 13", "iPhone 13 Pro", "iPhone 14", "iPhone 15")
+SUPPORTED_MODELS = (
+    "iPhone X", "iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max", "iPhone 12", "iPhone 12 Pro",
+    "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max", "iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro",
+    "iPhone 14 Pro Max", "iPhone 15",
+)
 MODELS_BY_NAME = {model.lower().replace(" ", ""): model for model in SUPPORTED_MODELS}
+MODELS_BY_NAME["iphone10"] = "iPhone X"
 MODEL_COLOR_SUFFIX = re.compile(
     r"(?:\s+(?:alpine green|midnight green|sierra blue|pacific blue|space gr[ae]y|"
     r"product red|black|blue|gold|graphite|green|midnight|pink|purple|red|silver|"
@@ -322,6 +327,7 @@ def evaluate(
     listing: ListingInput, database: Path, as_of: date, *, estimate_defects: EstimateDefects | None = None,
     estimate_accessories: EstimateAccessories | None = None,
     interpret_listing: InterpretListing | None = None,
+    dataset: Dataset = "sample",
 ) -> EvaluationResult:
     model = canonical_model(listing.model)
     storage = re.sub(r"\s+", "", listing.storage).upper()
@@ -365,6 +371,10 @@ def evaluate(
         status, *, reason=None, comparison=None, confidence=None, defect_comparison=None,
         priced_codes=frozenset(), priced_labels=frozenset(),
     ) -> EvaluationResult:
+        source = (
+            "sample_data" if dataset == "sample" else
+            "supplemented_data" if any(row.source == "generated" for row in matches) else "collected_data"
+        )
         repair = repair_impact
         if repair and comparison and repair.status == "verify" and all(
             normalized(row.repairs) == repair_text for row in matches
@@ -416,6 +426,7 @@ def evaluate(
             })
         return EvaluationResult(
             status=status,
+            source=source,
             reason=reason,
             asking_price=listing.asking_price,
             reference_date=as_of,
@@ -436,7 +447,7 @@ def evaluate(
             ai_estimate_unavailable=repair_estimate_unavailable or (
                 ai_estimate_unavailable and any(impact.status == "unknown" for impact in impacts)
             ),
-            confidence=confidence,
+            confidence="low" if source == "supplemented_data" and comparison else confidence,
             verdict=verdict,
             warnings=warnings,
             seller_questions=list(dict.fromkeys([
@@ -465,6 +476,7 @@ def evaluate(
     if condition_value(listing.listed_condition) is None:
         questions.append("Can the seller share clear photos of the screen and frame?")
 
+    base_matches, as_of, dataset = load_baseline(database, model, storage, as_of, RECENCY_DAYS, dataset, MINIMUM_MATCHES)
     condition = condition_value(listing.listed_condition)
     covered_by_grade = faults_in_condition(faults, condition)
     defect_codes = reported_codes - covered_by_grade
@@ -476,7 +488,7 @@ def evaluate(
         and condition is not None
         and listing.battery_health is not None
     ):
-        defect_rows = load_comparables(database, model, storage, as_of, RECENCY_DAYS, defect_codes=defect_codes)
+        defect_rows = load_comparables(database, model, storage, as_of, RECENCY_DAYS, defect_codes=defect_codes, dataset=dataset)
         matching_defects, defect_filters = filter_matches(listing, defect_rows, require_all=True)
         if len(matching_defects) >= MINIMUM_MATCHES:
             matches, filters = matching_defects, defect_filters
@@ -489,7 +501,6 @@ def evaluate(
                 defect_comparison=DefectComparison(defect=defect_label(defect_codes), method="same_defect"),
             )
 
-    base_matches = load_comparables(database, model, storage, as_of, RECENCY_DAYS)
     matches = base_matches
     initial_count = len(base_matches)
     if initial_count < MINIMUM_MATCHES:
@@ -501,7 +512,7 @@ def evaluate(
     prices = [row.asking_price for row in matches]
     comparison = compare_prices(prices, listing.asking_price)
     remaining = reported_codes - included
-    if remaining:
+    if remaining and dataset == "sample":
         evidence = defect_adjustment(remaining, listing, matches, comparison, as_of)
         if evidence is not None:
             priced_codes, adjustment = evidence
@@ -602,7 +613,7 @@ def evaluate(
 
     if assessment or (comparison.high - comparison.low) / comparison.median > 0.30:
         confidence = "low"
-    elif len(matches) < 12 or median(row.age_days for row in matches) > RECENCY_DAYS / 2:
+    elif len(matches) < 12 or any(row.age_days is None for row in matches) or median(row.age_days for row in matches) > RECENCY_DAYS / 2:
         confidence = "medium"
     else:
         confidence = "high"

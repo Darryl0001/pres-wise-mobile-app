@@ -4,8 +4,9 @@ import json
 import logging
 import os
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from datetime import date
 from pathlib import Path
 from time import perf_counter
 from typing import Annotated, Literal, TypeVar
@@ -15,7 +16,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from .accessories import EstimateAccessories
-from .database import SAMPLE_REFERENCE_DATE
+from .database import SAMPLE_REFERENCE_DATE, Dataset
 from .evaluation import REFERENCE_WARNING, EstimateDefects, SUPPORTED_STORAGE, canonical_model, evaluate
 from .listing_language import MAX_READINGS, ListingInterpreter
 from .models import EvaluationResult, ListingInput, ListingReading, PriceAdjustment
@@ -568,7 +569,7 @@ def chat_price_evidence(evaluation: EvaluationResult) -> str | None:
     elif REFERENCE_WARNING in evaluation.warnings or evaluation.verdict.kind == "verify_before_buying":
         basis = "reference range from asking prices with no reported defects"
     else:
-        basis = "range from matched sample asking prices"
+        basis = "range from matched asking prices"
     summary = (
         f"Seller asks {pesos(evaluation.asking_price)}. The {basis} is "
         f"{pesos(comparison.low)}–{pesos(comparison.high)}."
@@ -586,6 +587,12 @@ def chat_price_evidence(evaluation: EvaluationResult) -> str | None:
             summary += " The deduction is an AI estimate."
     if repair and repair.amount:
         summary += f" This range already includes the {pesos(repair.amount)} repair deduction."
+    if evaluation.source == "sample_data":
+        summary += " The matching listings are demo samples."
+    elif evaluation.source == "supplemented_data":
+        summary += " The comparison includes generated prices because collected matches were limited. Explain that this is an illustrative estimate."
+    else:
+        summary += " This comparison uses collected asking prices."
     return summary
 
 
@@ -593,6 +600,7 @@ def assistant_router(
     database: Path, groq: GroqClient, *, estimate_defects: EstimateDefects | None = None,
     estimate_accessories: EstimateAccessories | None = None,
     interpreter: ListingInterpreter | None = None,
+    dataset: Dataset = "sample", reference_date: Callable[[], date] = lambda: SAMPLE_REFERENCE_DATE,
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
 
@@ -656,7 +664,7 @@ def assistant_router(
     @router.post("/chat", response_model=ChatReply)
     def chat(request: ChatRequest) -> ChatReply:
         evaluation = evaluate(
-            request.listing, database, SAMPLE_REFERENCE_DATE,
+            request.listing, database, reference_date(), dataset=dataset,
             estimate_defects=estimate_defects, estimate_accessories=estimate_accessories,
             interpret_listing=(lambda fields: interpreter.interpret(fields, generate=False)) if interpreter else None,
         )

@@ -26,8 +26,9 @@ class ComparableListing(BaseModel):
     storage: str
     asking_price: int
     location: str
-    listed_on: date
-    age_days: int
+    listed_on: date | None
+    age_days: int | None
+    source: Literal["sample", "collected", "generated"] = "sample"
     battery_health: int | None
     listed_condition: str | None
     repairs: str | None
@@ -143,7 +144,7 @@ class EvaluationResult(BaseModel):
     status: Literal["compared", "insufficient_data", "stopped"]
     reason: str | None = None
     currency: Literal["PHP"] = "PHP"
-    source: Literal["sample_data"] = "sample_data"
+    source: Literal["sample_data", "collected_data", "supplemented_data"] = "sample_data"
     asking_price: float
     reference_date: date
     recency_days: int

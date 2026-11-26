@@ -69,7 +69,7 @@ class AssistantApiTests(unittest.TestCase):
         self.transport = TrackingTransport(provider)
         groq = GroqClient(transport=self.transport)
         self.database = Path(folder) / "test.sqlite3"
-        self.client = self.enterContext(TestClient(create_app(self.database, groq=groq)))
+        self.client = self.enterContext(TestClient(create_app(self.database, groq=groq, dataset="sample")))
         self.image = base64.b64encode(SAMPLE_IMAGE.read_bytes()).decode()
 
     def extract(self, image=None):
@@ -128,7 +128,7 @@ class AssistantApiTests(unittest.TestCase):
         })
         self.assertEqual(sent["response_format"]["json_schema"]["schema"]["required"], ["low", "high", "rationale"])
 
-        with TestClient(create_app(self.database)) as reopened:
+        with TestClient(create_app(self.database, dataset="sample")) as reopened:
             replayed = reopened.post(endpoint, json=body)
             self.assertEqual(replayed.status_code, 200, replayed.text)
             self.assertEqual(replayed.json(), draft)
@@ -170,7 +170,7 @@ class AssistantApiTests(unittest.TestCase):
         self.assertIn("ringtone volume", speaker["inspection_rule"])
         self.assertTrue(any("ringtone volume" in question for question in result["seller_questions"]))
 
-        with patch.dict(os.environ, {"GROQ_API_KEY": ""}), TestClient(create_app(self.database)) as restarted:
+        with patch.dict(os.environ, {"GROQ_API_KEY": ""}), TestClient(create_app(self.database, dataset="sample")) as restarted:
             cached = restarted.post("/v1/evaluations", json=listing | {
                 "asking_price": 15000,
                 "known_defects": "Speakers crackle during calls, Ghost touch",
@@ -426,7 +426,8 @@ class AssistantApiTests(unittest.TestCase):
         for seller_text, model in (
             ("Iphone11 white starlight", "iPhone 11"),
             ("iPhone 13 Pro (Sierra Blue)", "iPhone 13 Pro"),
-            ("iPhone 11 Pro Max white", "iPhone 11 Pro Max white"),
+            ("iPhone 11 Pro Max white", "iPhone 11 Pro Max"),
+            ("iPhone 13 mini starlight", "iPhone 13 mini starlight"),
         ):
             with self.subTest(seller_text=seller_text):
                 self.output = {"status": "listing", "fields": {"model": seller_text}}

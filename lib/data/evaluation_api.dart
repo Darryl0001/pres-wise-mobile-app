@@ -107,7 +107,7 @@ class EvaluationApi {
         Comparable(
           row['asking_price'] as int,
           row['location'] as String,
-          row['age_days'] as int,
+          row['age_days'] as int?,
           row['battery_health'] == null
               ? 'Unknown'
               : '${row['battery_health']}%',
@@ -116,6 +116,7 @@ class EvaluationApi {
           condition: row['listed_condition'] as String?,
           repairs: row['repairs'] as String?,
           id: row['id'] as String,
+          source: row['source'] as String? ?? 'sample',
         ),
     ];
     if (!['compared', 'insufficient_data', 'stopped'].contains(status) ||
@@ -179,6 +180,7 @@ class EvaluationApi {
       ),
       aiEstimateUnavailable: data['ai_estimate_unavailable'] as bool? ?? false,
       readings: ListingReading.decode(data['readings'] as List?),
+      dataSource: data['source'] as String?,
       defectImpacts: [
         for (final impact
             in (data['defect_impacts'] as List? ?? const [])

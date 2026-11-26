@@ -386,7 +386,7 @@ class _PriceBreakdown extends StatelessWidget {
             if (e.priceIsReference)
               const Text(_referenceBasis)
             else if (e.defectComparison case final comparison?)
-              Text('Sample listings with ${comparison.defect}.')
+              Text('Matched listings with ${comparison.defect}.')
             else
               Text(
                 e.conditionMatched

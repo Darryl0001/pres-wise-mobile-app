@@ -1,5 +1,6 @@
 import re
 import sqlite3
+from collections.abc import Callable
 from contextlib import closing
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -8,7 +9,7 @@ from uuid import uuid4
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .database import SAMPLE_REFERENCE_DATE, load_comparables
+from .database import SAMPLE_REFERENCE_DATE, Dataset, load_baseline
 from .defects import BROAD_FAULT_CODES, ReportedFault, normalized, reported_faults
 from .evaluation import (
     MINIMUM_MATCHES, RECENCY_DAYS, SUPPORTED_STORAGE, buying_verdict, canonical_model,
@@ -112,7 +113,9 @@ def require_repair_fault(listing: ListingInput, fault: str) -> tuple[str, str, R
     raise HTTPException(422, "Choose a reported fault for this listing.")
 
 
-def repair_quote_router(database: Path) -> APIRouter:
+def repair_quote_router(
+    database: Path, *, dataset: Dataset = "sample", reference_date: Callable[[], date] = lambda: SAMPLE_REFERENCE_DATE,
+) -> APIRouter:
     router = APIRouter(prefix="/v1/repair-quotes")
 
     @router.post("/lookup", response_model=RepairQuoteLookup)
@@ -141,7 +144,7 @@ def repair_quote_router(database: Path) -> APIRouter:
             fields = dict(row)
             fields["fault"] = labels[fields.pop("fault_key")]
             quotes.append(RepairQuote(**fields))
-        comparable_rows = load_comparables(database, model, storage, SAMPLE_REFERENCE_DATE, RECENCY_DAYS)
+        comparable_rows, _, _ = load_baseline(database, model, storage, reference_date(), RECENCY_DAYS, dataset, MINIMUM_MATCHES)
         base_range = None
         if len(comparable_rows) >= MINIMUM_MATCHES:
             matches, _ = filter_matches(listing, comparable_rows)

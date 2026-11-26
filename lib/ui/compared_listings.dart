@@ -140,10 +140,17 @@ class EvidenceScreen extends StatelessWidget {
         spacing: 4,
         children: [
           Text(
-            '$count sample ${count == 1 ? 'listing' : 'listings'}',
+            e.usesCollectedDataset
+                ? '$count ${count == 1 ? 'match' : 'matches'}'
+                : '$count sample ${count == 1 ? 'listing' : 'listings'}',
             style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
-          Text('Last ${e.recencyDays} days', style: textTheme.bodySmall),
+          Text(
+            e.usesCollectedDataset
+                ? e.comparisonSourceLabel ?? 'Collected data'
+                : 'Last ${e.recencyDays} days',
+            style: textTheme.bodySmall,
+          ),
         ],
       ),
     );
@@ -192,7 +199,9 @@ class EvidenceScreen extends StatelessWidget {
                     Semantics(
                       header: true,
                       child: Text(
-                        'Sample listings',
+                        e.usesCollectedDataset
+                            ? 'Listings used'
+                            : 'Sample listings',
                         style: textTheme.titleLarge,
                       ),
                     ),
@@ -263,8 +272,9 @@ class _EvidenceDetails extends StatelessWidget {
         const SizedBox(height: 8),
         Text(switch (e.defectComparison) {
           final defect? when !e.hasPriceAdjustment =>
-            'Middle half of sample asking prices reporting ${defect.defect}.',
-          _ when e.hasPriceAdjustment => 'These sample listings provide the starting range for the estimate.',
+            'Middle half of matched asking prices reporting ${defect.defect}.',
+          _ when e.hasPriceAdjustment =>
+            'These listings provide the starting range for the estimate.',
           _ when e.priceIsReference => _referenceBasis,
           _ => 'Middle half of matched asking prices.',
         }, style: textTheme.bodySmall),
@@ -299,7 +309,12 @@ class _ComparedListingRowState extends State<_ComparedListingRow> {
     final c = widget.listing;
     final textTheme = Theme.of(context).textTheme;
     final metadata = [
-      '${c.age} ${c.age == 1 ? 'day' : 'days'} ago',
+      if (c.source == 'generated') 'Generated example',
+      if (c.source == 'collected') 'Collected listing',
+      if (c.age case final age?)
+        '$age ${age == 1 ? 'day' : 'days'} ago'
+      else
+        'Age unknown',
       if (c.battery != 'Unknown') '${c.battery} battery',
       if (c.condition case final condition? when condition.isNotEmpty)
         condition,

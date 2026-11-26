@@ -25,6 +25,14 @@ const models = [
   'iPhone 11',
   'iPhone 15',
   'iPhone 13 Pro',
+  'iPhone X',
+  'iPhone 11 Pro',
+  'iPhone 11 Pro Max',
+  'iPhone 12 Pro',
+  'iPhone 13 Pro Max',
+  'iPhone 14 Plus',
+  'iPhone 14 Pro',
+  'iPhone 14 Pro Max',
 ];
 String pesos(num value) =>
     '₱${value.round().toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (m) => '${m[1]},')}';
@@ -211,9 +219,11 @@ class Comparable {
     this.condition,
     this.repairs,
     this.id,
+    this.source = 'sample',
   });
-  final int price, age;
-  final String location, battery, model, storage;
+  final int price;
+  final int? age;
+  final String location, battery, model, storage, source;
   final String? condition, repairs;
   final String? id;
 }
@@ -407,6 +417,7 @@ class Evaluation {
       _providedAccessoryValues = null,
       defectImpacts = const [],
       readings = const [],
+      dataSource = null,
       aiEstimateUnavailable = false,
       recencyDays = 28,
       requiredMatches = minimumMatches,
@@ -423,7 +434,7 @@ class Evaluation {
           (c) =>
               c.model == listing.value('Model') &&
               c.storage == listing.value('Storage') &&
-              c.age <= 28,
+              (c.age ?? 29) <= 28,
         )
         .toList();
     final details = <String, String>{};
@@ -487,6 +498,7 @@ class Evaluation {
     this.defectComparison,
     this.defectImpacts = const [],
     this.readings = const [],
+    this.dataSource,
     this._providedRepairImpact,
     List<AccessoryValue>? providedAccessoryValues,
     this.aiEstimateUnavailable = false,
@@ -513,6 +525,22 @@ class Evaluation {
   final DefectComparison? defectComparison;
   final List<DefectImpact> defectImpacts;
   final List<ListingReading> readings;
+  final String? dataSource;
+  bool get usesCollectedDataset =>
+      dataSource == 'collected_data' || dataSource == 'supplemented_data';
+  String? get comparisonSourceLabel {
+    if (matches.isEmpty || dataSource == null) return null;
+    if (!usesCollectedDataset) return 'Demo sample data';
+    final collected = matches.where((row) => row.source == 'collected').length;
+    final generated = matches.where((row) => row.source == 'generated').length;
+    return [
+      if (collected > 0)
+        '$collected collected ${collected == 1 ? 'listing' : 'listings'}',
+      if (generated > 0)
+        '$generated generated ${generated == 1 ? 'example' : 'examples'}',
+    ].join(' · ');
+  }
+
   final RepairImpact? _providedRepairImpact;
   final List<AccessoryValue>? _providedAccessoryValues;
   late final List<AccessoryValue> accessoryValues =
