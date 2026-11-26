@@ -147,7 +147,7 @@ class EvidenceScreen extends StatelessWidget {
           ),
           Text(
             e.usesCollectedDataset
-                ? e.comparisonSourceLabel ?? 'Collected data'
+                ? '${e.recencyDays}-day window'
                 : 'Last ${e.recencyDays} days',
             style: textTheme.bodySmall,
           ),

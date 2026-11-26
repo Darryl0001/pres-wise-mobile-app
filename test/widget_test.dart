@@ -161,8 +161,13 @@ void main() {
     );
     await openFixture(t, Listing.demo());
     await tapText(t, 'Compare price');
-    expect(find.text('7 collected listings · 1 generated example'), findsOne);
+    final sourceCounts = find.text(
+      '7 collected listings · 1 generated example',
+    );
+    expect(sourceCounts, findsNothing);
     await tapText(t, '8 compared listings');
+    expect(sourceCounts, findsNothing);
+    expect(find.text('8 matches'), findsOneWidget);
     expect(find.text('Listings used'), findsOne);
     expect(find.text('Collected listing · Age unknown'), findsWidgets);
     expect(find.text('Generated example · 4 days ago'), findsOne);

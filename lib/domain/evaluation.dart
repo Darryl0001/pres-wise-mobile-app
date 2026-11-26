@@ -528,18 +528,6 @@ class Evaluation {
   final String? dataSource;
   bool get usesCollectedDataset =>
       dataSource == 'collected_data' || dataSource == 'supplemented_data';
-  String? get comparisonSourceLabel {
-    if (matches.isEmpty || dataSource == null) return null;
-    if (!usesCollectedDataset) return 'Demo sample data';
-    final collected = matches.where((row) => row.source == 'collected').length;
-    final generated = matches.where((row) => row.source == 'generated').length;
-    return [
-      if (collected > 0)
-        '$collected collected ${collected == 1 ? 'listing' : 'listings'}',
-      if (generated > 0)
-        '$generated generated ${generated == 1 ? 'example' : 'examples'}',
-    ].join(' · ');
-  }
 
   final RepairImpact? _providedRepairImpact;
   final List<AccessoryValue>? _providedAccessoryValues;

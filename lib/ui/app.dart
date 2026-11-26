@@ -1944,11 +1944,6 @@ class _EvaluationScreenState extends State<EvaluationScreen> {
                 )
               else
                 sellerPrice,
-              if (e.comparisonSourceLabel case final source? when e.enough)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8, bottom: 2),
-                  child: Text(source, style: textTheme.bodySmall),
-                ),
               if (e.enough ||
                   (e.stoppedReason == null &&
                       e.accessoryValues.isNotEmpty)) ...[
